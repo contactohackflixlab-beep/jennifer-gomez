@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jennifer Gomez | Contadora de Costos y Especialista en Manufactura</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0f2744',
+              800: '#16355b',
+              700: '#1d4473',
+            },
+            slateb: {
+              600: '#1e4e79',
+              500: '#296396',
+              100: '#e8f1f8',
+            },
+            emeraldacc: {
+              600: '#0d9488',
+              500: '#14b8a6',
+              50: '#f0fdfa',
+            },
+            warmbg: '#f8fafc',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fondo ejecutivo con retícula sutil */
+    .bg-financial-grid {
+      background-color: #0f2744;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Estilo personalizado para controles deslizantes (sliders) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #cbd5e1;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #0f2744;
+      border: 2px solid #0d9488;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Estilos limpios para impresión / Guardar como PDF */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f2744 !important;
+      }
+      .bg-financial-grid {
+        background: #0f2744 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .shadow-lg, .shadow-md, .shadow-sm {
+        box-shadow: none !important;
+      }
+      section, article {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-warmbg text-slate-800 font-sans antialiased selection:bg-emeraldacc-600 selection:text-white">
+
+  <!-- Notificación visual (Toast sin alert()) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-emeraldacc-500/40 flex items-center gap-3 text-sm font-medium">
+      <span class="w-6 h-6 rounded-full bg-emeraldacc-600/25 text-emeraldacc-500 flex items-center justify-center">
+        <i class="fa-solid fa-check text-xs"></i>
+      </span>
+      <span id="toast-message">Correo copiado al portapapeles</span>
+    </div>
+  </div>
+
+  <!-- Barra superior fija con navegación suave y selector ES / EN -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Marca / Monograma -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-navy-900 text-white font-display font-bold text-sm flex items-center justify-center tracking-wider group-hover:bg-slateb-600 transition">
+          JG
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-display font-bold text-navy-900 text-sm block leading-none">JENNIFER GOMEZ</span>
+          <span class="text-[11px] text-slate-500 font-medium" data-i18n="nav_sub">Contabilidad de Costos y SAP FI/CO</span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#impact" class="hover:text-navy-900 transition" data-i18n="nav_impact">Métricas Clave</a>
+        <a href="#experience" class="hover:text-navy-900 transition" data-i18n="nav_experience">Trayectoria y Casos</a>
+        <a href="#sandbox" class="hover:text-navy-900 transition" data-i18n="nav_sandbox">Simulador de Costos</a>
+        <a href="#credentials" class="hover:text-navy-900 transition" data-i18n="nav_credentials">Competencias y Formación</a>
+      </nav>
+
+      <!-- Selector ES / EN y botón rápido PDF -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Selector de idioma">
+          <button id="btn-es" onclick="setLanguage('es')" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer">
+            ES
+          </button>
+          <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy-900 cursor-pointer">
+            EN
+          </button>
+        </div>
+
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slateb-100 hover:bg-slateb-600 text-navy-900 hover:text-white text-xs font-semibold transition cursor-pointer">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span data-i18n="btn_pdf">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Encabezado Ejecutivo (Hero) -->
+  <section id="top" class="bg-financial-grid text-white pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Columna Izquierda: Identidad y Resumen Ejecutivo -->
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Badges de credenciales -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emeraldacc-600/20 text-emeraldacc-500 border border-emeraldacc-500/30">
+              <span class="w-2 h-2 rounded-full bg-emeraldacc-500 animate-pulse"></span>
+              <span data-i18n="badge_remote">Modalidad Remota • Horarios Internacionales</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200 border border-white/15">
+              <i class="fa-solid fa-id-card text-emeraldacc-500"></i>
+              <span data-i18n="badge_cpa">Ciudadana Mexicana • CPA con Cédula SEP</span>
+            </span>
+          </div>
+
+          <!-- Nombre y Título -->
+          <div>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              JENNIFER GOMEZ
+            </h1>
+            <p class="mt-2 text-lg sm:text-xl font-semibold text-emeraldacc-500" data-i18n="hero_role">
+              Contadora de Costos | Especialista en Costos e Inventarios de Manufactura
+            </p>
+            <p class="mt-2 text-xs sm:text-sm text-slate-300 font-medium flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>+507 6321-2451</span>
+              <span class="text-slate-500">|</span>
+              <span>jennifer.gomez2016@hotmail.com</span>
+              <span class="text-slate-500">|</span>
+              <span data-i18n="hero_meta">Ciudadana mexicana (CPA con Cédula SEP) | Modalidad Remota</span>
+            </p>
+          </div>
+
+          <!-- Resumen Ejecutivo -->
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl" data-i18n="hero_summary">
+            Contadora Pública con más de 15 años de experiencia conectando datos operativos y de producción con reportes financieros para proteger márgenes, controlar valuación de inventarios (BOM/WIP/COGS) y analizar variaciones. Trayectoria comprobada liderando la puesta en marcha (Go-Live) de SAP S/4HANA en 90 días, reduciendo anticipos a proveedores de USD 40M a USD 5M y optimizando la rentabilidad y rotación de inventarios en plantas de manufactura y emprendimientos ágiles.
+          </p>
+
+          <!-- Botones de Acción Rápida -->
+          <div class="pt-2 flex flex-wrap items-center gap-3 no-print">
+            <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emeraldacc-600 hover:bg-emeraldacc-500 text-white font-bold text-sm shadow-lg shadow-emeraldacc-600/25 transition cursor-pointer">
+              <i class="fa-regular fa-copy"></i>
+              <span data-i18n="cta_copy_email">Copiar Correo</span>
+            </button>
+
+            <a href="https://wa.me/50763212451?text=Hola%20Jennifer%2C%20revis%C3%A9%20tu%20CV%20interactivo%20y%20portafolio%20de%20Contabilidad%20de%20Costos%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition">
+              <i class="fa-brands fa-whatsapp text-emeraldacc-500 text-base"></i>
+              <span data-i18n="cta_whatsapp">Contactar por WhatsApp</span>
+            </a>
+
+            <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-600/60 font-semibold text-sm transition cursor-pointer">
+              <i class="fa-solid fa-print"></i>
+              <span data-i18n="cta_print">Imprimir / Guardar PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Ficha Ejecutiva de Contacto -->
+        <div class="lg:col-span-4">
+          <div class="bg-navy-800/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="card_contact_title">Ficha Ejecutiva</span>
+              <span class="text-xs font-semibold text-emeraldacc-500">ES / EN</span>
+            </div>
+
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-envelope text-emeraldacc-500 mt-1"></i>
+                <div>
+                  <span class="block text-xs text-slate-400" data-i18n="label_email">Correo Electrónico</span>
+                  <span class="font-medium text-white break-all">jennifer.gomez2016@hotmail.com</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-phone text-emeraldacc-500 mt-1"></i>
+                <div>
+                  <span class="block text-xs text-slate-400" data-i18n="label_phone">Teléfono / WhatsApp</span>
+                  <span class="font-medium text-white">+507 6321-2451</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-globe text-emeraldacc-500 mt-1"></i>
+                <div>
+                  <span class="block text-xs text-slate-400" data-i18n="label_availability">Credencial y Modalidad</span>
+                  <span class="font-medium text-white" data-i18n="val_availability">Ciudadana mexicana (CPA Cédula SEP) • Remoto</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-layer-group text-emeraldacc-500 mt-1"></i>
+                <div>
+                  <span class="block text-xs text-slate-400" data-i18n="label_erp">Stack Principal</span>
+                  <span class="font-medium text-white">SAP S/4HANA (FI/CO), B1, Excel Avanzado</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Tarjetas de Impacto (4 KPIs destacados) -->
+  <section id="impact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1: 15+ Años -->
+      <div onclick="filterAndScroll('all')" class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/90 hover:border-emeraldacc-600 hover:-translate-y-1 transition-all duration-200 cursor-pointer group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slateb-600" data-i18n="kpi1_tag">Experiencia</span>
+          <i class="fa-solid fa-industry text-emeraldacc-600 group-hover:scale-110 transition"></i>
+        </div>
+        <div class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="kpi1_val">15+ Años</div>
+        <p class="mt-1.5 text-xs text-slate-600 leading-snug" data-i18n="kpi1_desc">
+          De experiencia en Costos, Manufactura y Finanzas
+        </p>
+      </div>
+
+      <!-- KPI 2: 90 Días -->
+      <div onclick="filterAndScroll('sap')" class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/90 hover:border-emeraldacc-600 hover:-translate-y-1 transition-all duration-200 cursor-pointer group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slateb-600">SAP S/4HANA</span>
+          <i class="fa-solid fa-bolt text-emeraldacc-600 group-hover:scale-110 transition"></i>
+        </div>
+        <div class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900" data-i18n="kpi2_val">90 Días</div>
+        <p class="mt-1.5 text-xs text-slate-600 leading-snug" data-i18n="kpi2_desc">
+          Puesta en marcha (Go-Live) de SAP S/4HANA
+        </p>
+      </div>
+
+      <!-- KPI 3: USD 40M -> 5M -->
+      <div onclick="filterAndScroll('sap')" class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/90 hover:border-emeraldacc-600 hover:-translate-y-1 transition-all duration-200 cursor-pointer group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slateb-600" data-i18n="kpi3_tag">Capital de Trabajo</span>
+          <i class="fa-solid fa-arrow-trend-down text-emeraldacc-600 group-hover:scale-110 transition"></i>
+        </div>
+        <div class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">USD 40M → 5M</div>
+        <p class="mt-1.5 text-xs text-slate-600 leading-snug" data-i18n="kpi3_desc">
+          Reducción en anticipos a proveedores
+        </p>
+      </div>
+
+      <!-- KPI 4: +10% / +25% -->
+      <div onclick="filterAndScroll('sap')" class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/90 hover:border-emeraldacc-600 hover:-translate-y-1 transition-all duration-200 cursor-pointer group">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slateb-600" data-i18n="kpi4_tag">Rentabilidad e Inventario</span>
+          <i class="fa-solid fa-chart-line text-emeraldacc-600 group-hover:scale-110 transition"></i>
+        </div>
+        <div class="font-display text-2xl sm:text-3xl font-extrabold text-emeraldacc-600">+10% / +25%</div>
+        <p class="mt-1.5 text-xs text-slate-600 leading-snug" data-i18n="kpi4_desc">
+          Mejora en rentabilidad y rotación de inventarios
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Trayectoria y Casos de Éxito con Filtros Interactivos -->
+  <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emeraldacc-600" data-i18n="sec_exp_kicker">Experiencia y Resultados</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1" data-i18n="sec_exp_title">
+          Trayectoria y Casos de Éxito
+        </h2>
+        <p class="text-sm text-slate-600 mt-1" data-i18n="sec_exp_sub">
+          Filtra entre liderazgo corporativo en SAP y manufactura o proyectos actuales de emprendimiento y operación digital.
+        </p>
+      </div>
+
+      <!-- Filtros Interactivos -->
+      <div class="inline-flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-2xl no-print" role="tablist">
+        <button onclick="filterProjects('all')" id="tab-all" class="filter-tab px-4 py-2 rounded-xl text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer" data-i18n="tab_all">
+          Todos (5)
+        </button>
+        <button onclick="filterProjects('sap')" id="tab-sap" class="filter-tab px-4 py-2 rounded-xl text-xs font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer" data-i18n="tab_sap">
+          SAP y Manufactura (3)
+        </button>
+        <button onclick="filterProjects('venture')" id="tab-venture" class="filter-tab px-4 py-2 rounded-xl text-xs font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer" data-i18n="tab_venture">
+          Emprendimiento y Operación Digital (2)
+        </button>
+      </div>
+    </div>
+
+    <!-- Tarjetas de Experiencia -->
+    <div id="projects-grid" class="space-y-5">
+      <!-- 1. Hackflix Lab -->
+      <article data-category="venture" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-xl font-bold text-navy-900">Hackflix Lab</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emeraldacc-50 text-emeraldacc-600 border border-emeraldacc-600/20" data-i18n="tag_venture">
+                Emprendimiento y Operación Digital
+              </span>
+            </div>
+            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_hackflix">Fundadora y CEO</p>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
+            <i class="fa-regular fa-calendar mr-1.5 text-slateb-600"></i>
+            <span data-i18n="date_hackflix">Jun. 2024 – Actualidad | Remoto / Panamá</span>
+          </div>
+        </div>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="hackflix_b1">Práctica de inteligencia de negocios y análisis financiero detectando costos ocultos y oportunidades de mejora de márgenes para clientes operativos y comerciales.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="hackflix_b2">Diseño de flujos estructurados de seguimiento de costos, precios y rentabilidad para respaldar decisiones basadas en datos reales.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 2. Healthy Corner + True Brew -->
+      <article data-category="venture" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-xl font-bold text-navy-900">Healthy Corner + True Brew</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emeraldacc-50 text-emeraldacc-600 border border-emeraldacc-600/20" data-i18n="tag_venture2">
+                Emprendimiento y Operación Digital
+              </span>
+            </div>
+            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_hc">Cofundadora / Operaciones y Pedidos Digitales</p>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
+            <i class="fa-regular fa-calendar mr-1.5 text-slateb-600"></i>
+            <span data-i18n="date_hc">Actual | David, Chiriquí, Panamá</span>
+          </div>
+        </div>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="hc_b1">Diseño y lanzamiento de flujo digital de pedidos "Para llevar" (pickup) con menú web y cierre automatizado por WhatsApp.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="hc_b2">Definición de límites operativos priorizando retiro en local según capacidad vehicular y de recursos, además de analítica web y señalética QR para captar y medir tráfico local.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 3. ASW Group -->
+      <article data-category="sap" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-xl font-bold text-navy-900">ASW Group</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slateb-100 text-navy-900 border border-slateb-500/20" data-i18n="tag_sap1">
+                SAP y Manufactura
+              </span>
+            </div>
+            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_asw">Contadora de Costos / Líder Funcional SAP S/4HANA</p>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
+            <i class="fa-regular fa-calendar mr-1.5 text-slateb-600"></i>
+            <span data-i18n="date_asw">Mar. 2022 – Jun. 2024 | Panamá</span>
+          </div>
+        </div>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="asw_b1">Salida en vivo (Go-Live) de SAP S/4HANA en 90 días, optimización del catálogo de cuentas y visibilidad detallada de rentabilidad por centro de costos.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="asw_b2">Reducción de anticipos a proveedores de USD 40M a USD 5M y estandarización de procesos operativos y contables mediante manuales internos.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 4. Muva Group -->
+      <article data-category="sap" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-xl font-bold text-navy-900">Muva Group</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slateb-100 text-navy-900 border border-slateb-500/20" data-i18n="tag_sap2">
+                SAP y Manufactura
+              </span>
+            </div>
+            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_muva">Analista de Costos</p>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
+            <i class="fa-regular fa-calendar mr-1.5 text-slateb-600"></i>
+            <span data-i18n="date_muva">May. 2021 – Oct. 2021 | Monterrey, México</span>
+          </div>
+        </div>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="muva_b1">Iniciativas de gestión y valuación de inventarios que elevaron la rentabilidad en 10% y mejoraron la rotación de inventarios en 25%.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- 5. Regal Springs México -->
+      <article data-category="sap" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display text-xl font-bold text-navy-900">Regal Springs México</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slateb-100 text-navy-900 border border-slateb-500/20" data-i18n="tag_sap3">
+                SAP y Manufactura
+              </span>
+            </div>
+            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_regal">Gerente de Contabilidad de Costos y Presupuestos / Analista de Costos</p>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
+            <i class="fa-regular fa-calendar mr-1.5 text-slateb-600"></i>
+            <span data-i18n="date_regal">2010 – 2020 | Chiapas, México</span>
+          </div>
+        </div>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="regal_b1">3 años como Gerente de Contabilidad de Costos y Presupuestos y socia financiera clave de la planta manufacturera tras ascender desde Analista de Costos.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="regal_b2">Administración integral de costos de producción, costo de ventas (COGS) y gastos operativos en SAP para operaciones manufactureras.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
+            <span data-i18n="regal_b3">Acompañamiento en la transición de empresa familiar a entorno multinacional (México y Singapur), fortaleciendo controles internos y reportes bajo NIIF (IFRS).</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Simulador Interactivo de Costos, Variaciones y Márgenes -->
+  <section id="sandbox" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+      <!-- Encabezado del Simulador -->
+      <div class="bg-navy-900 text-white px-6 py-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 text-emeraldacc-500 text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-sliders"></i>
+            <span data-i18n="sim_kicker">Herramienta Financiera Interactiva • Cost Accounting + Desarrollo Web</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold mt-1" data-i18n="sim_title">
+            Simulador Interactivo de Costos, Variaciones y Márgenes
+          </h2>
+        </div>
+        <button onclick="resetSimulator()" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 transition cursor-pointer no-print" data-i18n="sim_reset">
+          Restablecer Valores
+        </button>
+      </div>
+
+      <!-- Cuerpo del Simulador -->
+      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Columna de Controles (Sliders) -->
+        <div class="lg:col-span-7 space-y-5">
+          <p class="text-xs sm:text-sm text-slate-600" data-i18n="sim_desc">
+            Ajusta el Precio de Venta Unitario, el Costo Estándar (BOM + Mano de Obra + GIF), la Variación de Costo (%) y el Volumen de Unidades para visualizar en tiempo real el impacto en COGS, Utilidad Bruta y Margen Bruto.
+          </p>
+
+          <!-- Control 1: Precio de Venta Unitario -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+            <div class="flex justify-between text-xs font-bold text-navy-900 mb-1.5">
+              <span data-i18n="sim_lbl_price">Precio de Venta Unitario (USD)</span>
+              <span id="val-price" class="text-slateb-600 font-mono text-sm">$50.00</span>
+            </div>
+            <input type="range" id="input-price" min="25" max="120" step="1" value="50" oninput="updateSimulator()" class="w-full" />
+          </div>
+
+          <!-- Control 2: Costo Estándar Unitario -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+            <div class="flex justify-between text-xs font-bold text-navy-900 mb-1.5">
+              <span data-i18n="sim_lbl_std">Costo Estándar Unitario — BOM + Mano de Obra + GIF (USD)</span>
+              <span id="val-std" class="text-navy-900 font-mono text-sm">$30.00</span>
+            </div>
+            <input type="range" id="input-std" min="10" max="80" step="0.5" value="30" oninput="updateSimulator()" class="w-full" />
+          </div>
+
+          <!-- Control 3: Variación de Costo (%) -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+            <div class="flex justify-between text-xs font-bold text-navy-900 mb-1.5">
+              <span data-i18n="sim_lbl_var">Variación de Costo (% vs. Estándar)</span>
+              <span id="val-var" class="font-mono text-sm text-amber-600">+4.0% (Desfavorable)</span>
+            </div>
+            <input type="range" id="input-var" min="-15" max="20" step="0.5" value="4" oninput="updateSimulator()" class="w-full" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+              <span data-i18n="sim_fav">-15% Favorable (Ahorro)</span>
+              <span>0% Estándar</span>
+              <span data-i18n="sim_unfav">+20% Desfavorable (Sobrecosto)</span>
+            </div>
+          </div>
+
+          <!-- Control 4: Volumen de Unidades -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+            <div class="flex justify-between text-xs font-bold text-navy-900 mb-1.5">
+              <span data-i18n="sim_lbl_vol">Volumen Mensual (Unidades)</span>
+              <span id="val-vol" class="text-navy-900 font-mono text-sm">10,000 unidades</span>
+            </div>
+            <input type="range" id="input-vol" min="1000" max="50000" step="500" value="10000" oninput="updateSimulator()" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Columna de Resultados en Tiempo Real -->
+        <div class="lg:col-span-5 bg-warmbg rounded-2xl p-6 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="sim_out_header">Resultados P&L / COGS</span>
+            <span id="variance-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+              Variación Desfavorable
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+              <span class="block text-[11px] font-medium text-slate-500" data-i18n="sim_out_actual_unit">Costo Real Unitario</span>
+              <span id="out-actual-unit" class="font-display text-lg font-bold text-slateb-600">$31.20</span>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+              <span class="block text-[11px] font-medium text-slate-500" data-i18n="sim_out_cogs">Costo de Ventas Total (COGS)</span>
+              <span id="out-cogs" class="font-display text-lg font-bold text-navy-900">$312,000</span>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+              <span class="block text-[11px] font-medium text-slate-500" data-i18n="sim_out_rev">Ingresos Totales</span>
+              <span id="out-revenue" class="font-display text-lg font-bold text-navy-900">$500,000</span>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+              <span class="block text-[11px] font-medium text-slate-500" data-i18n="sim_out_var_impact">Variación Neta (USD)</span>
+              <span id="out-var-dollar" class="font-display text-lg font-bold text-rose-600">-$12,000</span>
+            </div>
+          </div>
+
+          <!-- Utilidad Bruta y Margen Bruto % -->
+          <div class="bg-navy-900 text-white p-5 rounded-2xl flex items-center justify-between">
+            <div>
+              <span class="block text-xs text-slate-300" data-i18n="sim_out_gm_dollar">Utilidad Bruta</span>
+              <span id="out-gm-dollar" class="font-display text-2xl font-extrabold text-white">$188,000</span>
+            </div>
+            <div class="text-right">
+              <span class="block text-xs text-slate-300" data-i18n="sim_out_gm_pct">Margen Bruto (%)</span>
+              <span id="out-gm-pct" class="font-display text-2xl font-extrabold text-emeraldacc-500">37.6%</span>
+            </div>
+          </div>
+
+          <!-- Barra visual dinámica COGS vs Margen Bruto -->
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold text-slate-500 mb-1">
+              <span data-i18n="sim_bar_cogs">COGS %</span>
+              <span data-i18n="sim_bar_gm">Margen Bruto %</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden flex">
+              <div id="bar-cogs" class="bg-slateb-600 h-full transition-all duration-200" style="width: 62.4%"></div>
+              <div id="bar-gm" class="bg-emeraldacc-600 h-full transition-all duration-200" style="width: 37.6%"></div>
+            </div>
+          </div>
+
+          <!-- Interpretación Ejecutiva Automática -->
+          <div id="exec-insight-box" class="bg-amber-50 border border-amber-200/90 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5">
+            <i class="fa-solid fa-lightbulb text-amber-600 mt-0.5 text-sm"></i>
+            <div>
+              <span class="font-bold text-navy-900 block mb-0.5" data-i18n="sim_insight_title">Interpretación Ejecutiva:</span>
+              <p id="sim-insight-text">
+                La variación desfavorable del +4.0% erosiona el margen en $12,000 USD este mes. Se recomienda auditar desperdicios en BOM, tarifas de compra y tiempos de mano de obra directa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Competencias Clave, Sistemas ERP y Formación -->
+  <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-emeraldacc-600" data-i18n="sec_cred_kicker">Especialización Técnica y Académica</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1" data-i18n="sec_cred_title">
+        Competencias Clave, Sistemas ERP y Formación
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Columna 1: Contabilidad de Costos -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/90">
+        <div class="w-10 h-10 rounded-xl bg-slateb-100 text-navy-900 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-calculator text-lg"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-navy-900 mb-3" data-i18n="cred_col1_title">
+          Contabilidad de Costos y Control
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_1">Costeo Estándar y Real</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_2">Variaciones BOM / MO / GIF</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_3">Valuación de Inventarios y WIP</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_4">COGS</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_5">Cierre Mensual</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_6">NIIF / IFRS</span>
+        </div>
+      </div>
+
+      <!-- Columna 2: Sistemas ERP y Analítica -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/90">
+        <div class="w-10 h-10 rounded-xl bg-emeraldacc-50 text-emeraldacc-600 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-server text-lg"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-navy-900 mb-3" data-i18n="cred_col2_title">
+          Sistemas ERP y Analítica Digital
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-navy-900 text-white text-xs font-semibold">SAP S/4HANA FI/CO</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slateb-100 text-navy-900 text-xs font-semibold">SAP Business One</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_excel">Excel Avanzado</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_analytics">Analítica Web</span>
+        </div>
+      </div>
+
+      <!-- Columna 3: Formación e Idiomas -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/90 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-slateb-100 text-navy-900 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-graduation-cap text-lg"></i>
+          </div>
+          <h3 class="font-display text-lg font-bold text-navy-900 mb-3" data-i18n="cred_col3_title">
+            Formación Académica e Idiomas
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div>
+              <p class="font-bold text-navy-900" data-i18n="edu_degree">Licenciatura en Contaduría Pública</p>
+              <p class="text-xs text-slate-600">Universidad Pablo Guardado Chávez, México (2009–2013)</p>
+            </div>
+            <div class="pt-2 border-t border-slate-100">
+              <p class="font-bold text-emeraldacc-600 flex items-center gap-1.5">
+                <i class="fa-solid fa-certificate"></i>
+                <span data-i18n="edu_license">Cédula Profesional SEP</span>
+              </p>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="edu_lang">
+                Idiomas: Español Nativo • Inglés Intermedio / Operativo (B1–B2)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de Página -->
+  <footer class="bg-navy-900 text-slate-300 py-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-white text-base">JENNIFER GOMEZ</p>
+        <p class="text-xs text-slate-400 mt-0.5" data-i18n="footer_sub">
+          Contadora de Costos | Especialista en Costos e Inventarios de Manufactura
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+        <button onclick="copyEmail()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer">
+          jennifer.gomez2016@hotmail.com
+        </button>
+        <a href="https://wa.me/50763212451" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emeraldacc-600 hover:bg-emeraldacc-500 text-white text-xs font-bold transition">
+          +507 6321-2451
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Interactivo: Idioma (ES por defecto / EN), Filtros, Copiar Correo y Simulador -->
+  <script>
+    let currentLang = 'es';
+
+    const translations = {
+      es: {
+        nav_sub: "Contabilidad de Costos y SAP FI/CO",
+        nav_impact: "Métricas Clave",
+        nav_experience: "Trayectoria y Casos",
+        nav_sandbox: "Simulador de Costos",
+        nav_credentials: "Competencias y Formación",
+        btn_pdf: "PDF",
+        badge_remote: "Modalidad Remota • Horarios Internacionales",
+        badge_cpa: "Ciudadana Mexicana • CPA con Cédula SEP",
+        hero_role: "Contadora de Costos | Especialista en Costos e Inventarios de Manufactura",
+        hero_meta: "Ciudadana mexicana (CPA con Cédula SEP) | Modalidad Remota",
+        hero_summary: "Contadora Pública con más de 15 años de experiencia conectando datos operativos y de producción con reportes financieros para proteger márgenes, controlar valuación de inventarios (BOM/WIP/COGS) y analizar variaciones. Trayectoria comprobada liderando la puesta en marcha (Go-Live) de SAP S/4HANA en 90 días, reduciendo anticipos a proveedores de USD 40M a USD 5M y optimizando la rentabilidad y rotación de inventarios en plantas de manufactura y emprendimientos ágiles.",
+        cta_copy_email: "Copiar Correo",
+        cta_whatsapp: "Contactar por WhatsApp",
+        cta_print: "Imprimir / Guardar PDF",
+        card_contact_title: "Ficha Ejecutiva",
+        label_email: "Correo Electrónico",
+        label_phone: "Teléfono / WhatsApp",
+        label_availability: "Credencial y Modalidad",
+        val_availability: "Ciudadana mexicana (CPA Cédula SEP) • Remoto",
+        label_erp: "Stack Principal",
+        kpi1_tag: "Experiencia",
+        kpi1_val: "15+ Años",
+        kpi1_desc: "De experiencia en Costos, Manufactura y Finanzas",
+        kpi2_val: "90 Días",
+        kpi2_desc: "Puesta en marcha (Go-Live) de SAP S/4HANA",
+        kpi3_tag: "Capital de Trabajo",
+        kpi3_desc: "Reducción en anticipos a proveedores",
+        kpi4_tag: "Rentabilidad e Inventario",
+        kpi4_desc: "Mejora en rentabilidad y rotación de inventarios",
+        sec_exp_kicker: "Experiencia y Resultados",
+        sec_exp_title: "Trayectoria y Casos de Éxito",
+        sec_exp_sub: "Filtra entre liderazgo corporativo en SAP y manufactura o proyectos actuales de emprendimiento y operación digital.",
+        tab_all: "Todos (5)",
+        tab_sap: "SAP y Manufactura (3)",
+        tab_venture: "Emprendimiento y Operación Digital (2)",
+        tag_venture: "Emprendimiento y Operación Digital",
+        tag_venture2: "Emprendimiento y Operación Digital",
+        tag_sap1: "SAP y Manufactura",
+        tag_sap2: "SAP y Manufactura",
+        tag_sap3: "SAP y Manufactura",
+        role_hackflix: "Fundadora y CEO",
+        date_hackflix: "Jun. 2024 – Actualidad | Remoto / Panamá",
+        hackflix_b1: "Práctica de inteligencia de negocios y análisis financiero detectando costos ocultos y oportunidades de mejora de márgenes para clientes operativos y comerciales.",
+        hackflix_b2: "Diseño de flujos estructurados de seguimiento de costos, precios y rentabilidad para respaldar decisiones basadas en datos reales.",
+        role_hc: "Cofundadora / Operaciones y Pedidos Digitales",
+        date_hc: "Actual | David, Chiriquí, Panamá",
+        hc_b1: "Diseño y lanzamiento de flujo digital de pedidos \"Para llevar\" (pickup) con menú web y cierre automatizado por WhatsApp.",
+        hc_b2: "Definición de límites operativos priorizando retiro en local según capacidad vehicular y de recursos, además de analítica web y señalética QR para captar y medir tráfico local.",
+        role_asw: "Contadora de Costos / Líder Funcional SAP S/4HANA",
+        date_asw: "Mar. 2022 – Jun. 2024 | Panamá",
+        asw_b1: "Salida en vivo (Go-Live) de SAP S/4HANA en 90 días, optimización del catálogo de cuentas y visibilidad detallada de rentabilidad por centro de costos.",
+        asw_b2: "Reducción de anticipos a proveedores de USD 40M a USD 5M y estandarización de procesos operativos y contables mediante manuales internos.",
+        role_muva: "Analista de Costos",
+        date_muva: "May. 2021 – Oct. 2021 | Monterrey, México",
+        muva_b1: "Iniciativas de gestión y valuación de inventarios que elevaron la rentabilidad en 10% y mejoraron la rotación de inventarios en 25%.",
+        role_regal: "Gerente de Contabilidad de Costos y Presupuestos / Analista de Costos",
+        date_regal: "2010 – 2020 | Chiapas, México",
+        regal_b1: "3 años como Gerente de Contabilidad de Costos y Presupuestos y socia financiera clave de la planta manufacturera tras ascender desde Analista de Costos.",
+        regal_b2: "Administración integral de costos de producción, costo de ventas (COGS) y gastos operativos en SAP para operaciones manufactureras.",
+        regal_b3: "Acompañamiento en la transición de empresa familiar a entorno multinacional (México y Singapur), fortaleciendo controles internos y reportes bajo NIIF (IFRS).",
+        sim_kicker: "Herramienta Financiera Interactiva • Cost Accounting + Desarrollo Web",
+        sim_title: "Simulador Interactivo de Costos, Variaciones y Márgenes",
+        sim_reset: "Restablecer Valores",
+        sim_desc: "Ajusta el Precio de Venta Unitario, el Costo Estándar (BOM + Mano de Obra + GIF), la Variación de Costo (%) y el Volumen de Unidades para visualizar en tiempo real el impacto en COGS, Utilidad Bruta y Margen Bruto.",
+        sim_lbl_price: "Precio de Venta Unitario (USD)",
+        sim_lbl_std: "Costo Estándar Unitario — BOM + Mano de Obra + GIF (USD)",
+        sim_lbl_var: "Variación de Costo (% vs. Estándar)",
+        sim_fav: "-15% Favorable (Ahorro)",
+        sim_unfav: "+20% Desfavorable (Sobrecosto)",
+        sim_lbl_vol: "Volumen Mensual (Unidades)",
+        sim_out_header: "Resultados P&L / COGS",
+        sim_out_actual_unit: "Costo Real Unitario",
+        sim_out_cogs: "Costo de Ventas Total (COGS)",
+        sim_out_rev: "Ingresos Totales",
+        sim_out_var_impact: "Variación Neta (USD)",
+        sim_out_gm_dollar: "Utilidad Bruta",
+        sim_out_gm_pct: "Margen Bruto (%)",
+        sim_bar_cogs: "COGS %",
+        sim_bar_gm: "Margen Bruto %",
+        sim_insight_title: "Interpretación Ejecutiva:",
+        sec_cred_kicker: "Especialización Técnica y Académica",
+        sec_cred_title: "Competencias Clave, Sistemas ERP y Formación",
+        cred_col1_title: "Contabilidad de Costos y Control",
+        skill_1: "Costeo Estándar y Real",
+        skill_2: "Variaciones BOM / MO / GIF",
+        skill_3: "Valuación de Inventarios y WIP",
+        skill_4: "COGS",
+        skill_5: "Cierre Mensual",
+        skill_6: "NIIF / IFRS",
+        cred_col2_title: "Sistemas ERP y Analítica Digital",
+        skill_excel: "Excel Avanzado",
+        skill_analytics: "Analítica Web",
+        cred_col3_title: "Formación Académica e Idiomas",
+        edu_degree: "Licenciatura en Contaduría Pública",
+        edu_license: "Cédula Profesional SEP",
+        edu_lang: "Idiomas: Español Nativo • Inglés Intermedio / Operativo (B1–B2)",
+        footer_sub: "Contadora de Costos | Especialista en Costos e Inventarios de Manufactura",
+        toast_email: "Correo copiado: jennifer.gomez2016@hotmail.com"
+      },
+      en: {
+        nav_sub: "Cost Accounting & SAP FI/CO",
+        nav_impact: "Key Metrics",
+        nav_experience: "Experience & Cases",
+        nav_sandbox: "Cost Simulator",
+        nav_credentials: "Skills & Education",
+        btn_pdf: "PDF",
+        badge_remote: "Remote • International Time Zones",
+        badge_cpa: "Mexican Citizen • SEP Licensed CPA",
+        hero_role: "Cost Accountant | Manufacturing Cost & Inventory Specialist",
+        hero_meta: "Mexican Citizen (SEP Licensed CPA) | Remote",
+        hero_summary: "Public Accountant with 15+ years of experience connecting operational and production data with financial reporting to protect margins, manage inventory valuation (BOM/WIP/COGS), and execute variance analysis. Proven track record leading a 90-day SAP S/4HANA go-live, reducing supplier advances from USD 40M to USD 5M, and improving profitability and inventory turnover across manufacturing plants and agile ventures.",
+        cta_copy_email: "Copy Email",
+        cta_whatsapp: "Contact via WhatsApp",
+        cta_print: "Print / Save PDF",
+        card_contact_title: "Executive Dossier",
+        label_email: "Email",
+        label_phone: "Phone / WhatsApp",
+        label_availability: "Credential & Work Mode",
+        val_availability: "Mexican Citizen (SEP CPA) • Remote",
+        label_erp: "Core Stack",
+        kpi1_tag: "Experience",
+        kpi1_val: "15+ Years",
+        kpi1_desc: "In Cost Accounting, Manufacturing & Finance",
+        kpi2_val: "90 Days",
+        kpi2_desc: "Full SAP S/4HANA Go-Live Execution",
+        kpi3_tag: "Working Capital",
+        kpi3_desc: "Reduction in supplier advances",
+        kpi4_tag: "Profitability & Inventory",
+        kpi4_desc: "Improvement in gross profitability & inventory turnover",
+        sec_exp_kicker: "Experience & Results",
+        sec_exp_title: "Career Track Record & Case Studies",
+        sec_exp_sub: "Filter between corporate SAP & manufacturing leadership and current entrepreneurial & digital operations.",
+        tab_all: "All (5)",
+        tab_sap: "SAP & Manufacturing (3)",
+        tab_venture: "Entrepreneurship & Digital Ops (2)",
+        tag_venture: "Entrepreneurship & Digital Ops",
+        tag_venture2: "Entrepreneurship & Digital Ops",
+        tag_sap1: "SAP & Manufacturing",
+        tag_sap2: "SAP & Manufacturing",
+        tag_sap3: "SAP & Manufacturing",
+        role_hackflix: "Founder & CEO",
+        date_hackflix: "Jun. 2024 – Present | Remote / Panama",
+        hackflix_b1: "Built a business intelligence and financial analysis practice uncovering hidden costs and margin improvement opportunities for operating businesses.",
+        hackflix_b2: "Designed structured cost, pricing, and profitability tracking workflows to support data-driven resource allocation.",
+        role_hc: "Co-Founder / Operations & Digital Ordering Lead",
+        date_hc: "Current | David, Chiriquí, Panama",
+        hc_b1: "Designed and launched a digital \"Para Llevar\" (pickup) ordering workflow with a web menu and automated WhatsApp checkout.",
+        hc_b2: "Established operational guardrails prioritizing pickup over delivery based on fleet/resource capacity, plus Web Analytics and QR signage to capture and measure local traffic.",
+        role_asw: "Cost Accountant / SAP S/4HANA Functional Lead",
+        date_asw: "Mar. 2022 – Jun. 2024 | Panama",
+        asw_b1: "Executed SAP S/4HANA go-live in 90 days, refined the chart of accounts, and delivered granular cost-center profitability visibility.",
+        asw_b2: "Reduced supplier advances from USD 40M to USD 5M and standardized financial and operational workflows through internal SOP manuals.",
+        role_muva: "Cost Analyst",
+        date_muva: "May 2021 – Oct. 2021 | Monterrey, Mexico",
+        muva_b1: "Drove inventory valuation and stock-rotation initiatives that raised profitability by 10% and improved inventory turnover by 25%.",
+        role_regal: "Cost & Budget Accounting Manager / Cost Analyst",
+        date_regal: "2010 – 2020 | Chiapas, Mexico",
+        regal_b1: "Served 3 years as Cost & Budget Manager and key finance partner to the manufacturing plant after advancing from Cost Analyst.",
+        regal_b2: "Managed end-to-end production costs, cost of goods sold (COGS), and operating expenses in SAP for manufacturing operations.",
+        regal_b3: "Supported the transition from a family-owned business to a multinational environment (Mexico & Singapore), strengthening internal controls and IFRS board reporting.",
+        sim_kicker: "Interactive Financial Tool • Cost Accounting + Web Development",
+        sim_title: "Interactive Cost, Variance & Margin Simulator",
+        sim_reset: "Reset Values",
+        sim_desc: "Adjust Unit Selling Price, Standard Unit Cost (BOM + Labor + Overhead), Cost Variance (%), and Monthly Volume to model real-time COGS, Gross Profit, and Gross Margin.",
+        sim_lbl_price: "Unit Selling Price (USD)",
+        sim_lbl_std: "Standard Unit Cost — BOM + Labor + Overhead (USD)",
+        sim_lbl_var: "Cost Variance (% vs. Standard)",
+        sim_fav: "-15% Favorable (Savings)",
+        sim_unfav: "+20% Unfavorable (Overrun)",
+        sim_lbl_vol: "Monthly Volume (Units)",
+        sim_out_header: "P&L / COGS Results",
+        sim_out_actual_unit: "Actual Unit Cost",
+        sim_out_cogs: "Total Cost of Goods Sold (COGS)",
+        sim_out_rev: "Total Revenue",
+        sim_out_var_impact: "Net Variance (USD)",
+        sim_out_gm_dollar: "Gross Profit",
+        sim_out_gm_pct: "Gross Margin (%)",
+        sim_bar_cogs: "COGS %",
+        sim_bar_gm: "Gross Margin %",
+        sim_insight_title: "Executive Interpretation:",
+        sec_cred_kicker: "Technical & Academic Specialization",
+        sec_cred_title: "Core Competencies, ERP Systems & Education",
+        cred_col1_title: "Cost Accounting & Control",
+        skill_1: "Standard & Actual Costing",
+        skill_2: "BOM / Labor / Overhead Variances",
+        skill_3: "Inventory & WIP Valuation",
+        skill_4: "COGS",
+        skill_5: "Month-End Close",
+        skill_6: "IFRS / NIIF",
+        cred_col2_title: "ERP Systems & Digital Analytics",
+        skill_excel: "Advanced Excel",
+        skill_analytics: "Web Analytics",
+        cred_col3_title: "Education & Languages",
+        edu_degree: "Bachelor’s Degree in Public Accounting",
+        edu_license: "SEP Mexican CPA License",
+        edu_lang: "Languages: Spanish (Native) • English (Working / B1–B2)",
+        footer_sub: "Cost Accountant | Manufacturing Cost & Inventory Specialist",
+        toast_email: "Email copied: jennifer.gomez2016@hotmail.com"
+      }
+    };
+
+    // Cambio de idioma (ES por defecto / EN)
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnEs = document.getElementById('btn-es');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'es') {
+        btnEs.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer";
+        btnEn.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy-900 cursor-pointer";
+      } else {
+        btnEn.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer";
+        btnEs.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy-900 cursor-pointer";
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      updateSimulator();
+    }
+
+    // Filtro de tarjetas de experiencia
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const tabs = document.querySelectorAll('.filter-tab');
+
+      tabs.forEach(tab => {
+        tab.className = "filter-tab px-4 py-2 rounded-xl text-xs font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer";
+      });
+
+      const activeTab = document.getElementById(`tab-${category}`);
+      if (activeTab) {
+        activeTab.className = "filter-tab px-4 py-2 rounded-xl text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer";
+      }
+
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function filterAndScroll(category) {
+      filterProjects(category);
+      const expSection = document.getElementById('experience');
+      if (expSection) {
+        expSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Copiar correo al portapapeles con notificación visual
+    function copyEmail() {
+      const email = "jennifer.gomez2016@hotmail.com";
+      const tempInput = document.createElement("textarea");
+      tempInput.value = email;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast(translations[currentLang].toast_email);
+      } catch (err) {
+        showToast(email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // Formateo numérico
+    function formatCurrency(num) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      }).format(num);
+    }
+
+    function formatCurrencyDecimals(num) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(num);
+    }
+
+    // Simulador Interactivo de Costos, Variaciones y Márgenes
+    function updateSimulator() {
+      const price = parseFloat(document.getElementById('input-price').value);
+      const stdCost = parseFloat(document.getElementById('input-std').value);
+      const varPct = parseFloat(document.getElementById('input-var').value);
+      const volume = parseInt(document.getElementById('input-vol').value, 10);
+
+      document.getElementById('val-price').textContent = formatCurrencyDecimals(price);
+      document.getElementById('val-std').textContent = formatCurrencyDecimals(stdCost);
+
+      const varEl = document.getElementById('val-var');
+      const badgeEl = document.getElementById('variance-badge');
+      const varDollarEl = document.getElementById('out-var-dollar');
+      const insightBox = document.getElementById('exec-insight-box');
+      const insightText = document.getElementById('sim-insight-text');
+
+      if (varPct > 0) {
+        varEl.textContent = `+${varPct.toFixed(1)}% (${currentLang === 'es' ? 'Desfavorable' : 'Unfavorable'})`;
+        varEl.className = "font-mono text-sm text-amber-600";
+        badgeEl.textContent = currentLang === 'es' ? "Variación Desfavorable" : "Unfavorable Variance";
+        badgeEl.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+      } else if (varPct < 0) {
+        varEl.textContent = `${varPct.toFixed(1)}% (${currentLang === 'es' ? 'Favorable' : 'Favorable'})`;
+        varEl.className = "font-mono text-sm text-emeraldacc-600";
+        badgeEl.textContent = currentLang === 'es' ? "Variación Favorable" : "Favorable Variance";
+        badgeEl.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emeraldacc-50 text-emeraldacc-600 border border-emeraldacc-600/20";
+      } else {
+        varEl.textContent = `0.0% (${currentLang === 'es' ? 'En Estándar' : 'On Standard'})`;
+        varEl.className = "font-mono text-sm text-slateb-600";
+        badgeEl.textContent = currentLang === 'es' ? "Sin Variación" : "Zero Variance";
+        badgeEl.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700";
+      }
+
+      document.getElementById('val-vol').textContent = `${volume.toLocaleString('en-US')} ${currentLang === 'es' ? 'unidades' : 'units'}`;
+
+      // Cálculos financieros
+      const actualUnitCost = stdCost * (1 + varPct / 100);
+      const totalRevenue = price * volume;
+      const totalStdCogs = stdCost * volume;
+      const totalActualCogs = actualUnitCost * volume;
+      const varianceImpactDollar = totalStdCogs - totalActualCogs; // Negativo = sobrecosto, Positivo = ahorro
+      const grossProfit = totalRevenue - totalActualCogs;
+      const grossMarginPct = totalRevenue > 0 ? (grossProfit / totalRevenue) * 100 : 0;
+      const cogsPct = Math.min(100, Math.max(0, 100 - grossMarginPct));
+      const clampedGmPct = Math.min(100, Math.max(0, grossMarginPct));
+
+      document.getElementById('out-revenue').textContent = formatCurrency(totalRevenue);
+      document.getElementById('out-actual-unit').textContent = formatCurrencyDecimals(actualUnitCost);
+      document.getElementById('out-cogs').textContent = formatCurrency(totalActualCogs);
+
+      if (varianceImpactDollar < 0) {
+        varDollarEl.textContent = `-${formatCurrency(Math.abs(varianceImpactDollar))}`;
+        varDollarEl.className = "font-display text-lg font-bold text-rose-600";
+      } else if (varianceImpactDollar > 0) {
+        varDollarEl.textContent = `+${formatCurrency(varianceImpactDollar)}`;
+        varDollarEl.className = "font-display text-lg font-bold text-emeraldacc-600";
+      } else {
+        varDollarEl.textContent = "$0";
+        varDollarEl.className = "font-display text-lg font-bold text-slate-700";
+      }
+
+      document.getElementById('out-gm-dollar').textContent = formatCurrency(grossProfit);
+      const gmPctEl = document.getElementById('out-gm-pct');
+      gmPctEl.textContent = `${grossMarginPct.toFixed(1)}%`;
+      gmPctEl.className = grossMarginPct >= 25
+        ? "font-display text-2xl font-extrabold text-emeraldacc-500"
+        : (grossMarginPct >= 0 ? "font-display text-2xl font-extrabold text-amber-400" : "font-display text-2xl font-extrabold text-rose-400");
+
+      document.getElementById('bar-cogs').style.width = `${cogsPct}%`;
+      document.getElementById('bar-gm').style.width = `${clampedGmPct}%`;
+
+      // Interpretación ejecutiva automática
+      const absVarStr = formatCurrency(Math.abs(varianceImpactDollar));
+      if (grossMarginPct < 0) {
+        insightBox.className = "bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5";
+        insightText.textContent = currentLang === 'es'
+          ? `Alerta crítica: el costo real unitario (${formatCurrencyDecimals(actualUnitCost)}) supera el precio de venta, generando pérdida bruta de ${formatCurrency(Math.abs(grossProfit))}. Se requiere ajuste inmediato de precios o revisión de BOM.`
+          : `Critical alert: actual unit cost (${formatCurrencyDecimals(actualUnitCost)}) exceeds selling price, creating a gross loss of ${formatCurrency(Math.abs(grossProfit))}. Immediate price or BOM review required.`;
+      } else if (varPct > 0) {
+        insightBox.className = "bg-amber-50 border border-amber-200/90 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5";
+        insightText.textContent = currentLang === 'es'
+          ? `La variación desfavorable del +${varPct.toFixed(1)}% erosiona el margen en ${absVarStr} este mes. Se recomienda auditar mermas en BOM, precios de compra y eficiencia de mano de obra.`
+          : `The +${varPct.toFixed(1)}% unfavorable variance erodes gross profit by ${absVarStr} this month. Recommend auditing BOM scrap, purchase price variances, and direct labor efficiency.`;
+      } else if (varPct < 0) {
+        insightBox.className = "bg-emeraldacc-50 border border-emeraldacc-600/25 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5";
+        insightText.textContent = currentLang === 'es'
+          ? `Eficiencia operativa: la variación favorable de ${varPct.toFixed(1)}% genera un ahorro directo de ${absVarStr} en COGS, elevando el margen bruto a ${grossMarginPct.toFixed(1)}%.`
+          : `Operational efficiency: the ${varPct.toFixed(1)}% favorable variance generates ${absVarStr} in direct COGS savings, lifting gross margin to ${grossMarginPct.toFixed(1)}%.`;
+      } else {
+        insightBox.className = "bg-slateb-100/70 border border-slateb-500/20 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5";
+        insightText.textContent = currentLang === 'es'
+          ? `Operación alineada al costo estándar (${formatCurrencyDecimals(stdCost)}/unidad), sosteniendo un margen bruto saludable de ${grossMarginPct.toFixed(1)}% sin desviaciones de producción.`
+          : `Operations aligned with standard cost (${formatCurrencyDecimals(stdCost)}/unit), sustaining a healthy ${grossMarginPct.toFixed(1)}% gross margin with zero production variance.`;
+      }
+    }
+
+    function resetSimulator() {
+      document.getElementById('input-price').value = 50;
+      document.getElementById('input-std').value = 30;
+      document.getElementById('input-var').value = 4;
+      document.getElementById('input-vol').value = 10000;
+      updateSimulator();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('es');
+    });
+  </script>
+</body>
+</html>
