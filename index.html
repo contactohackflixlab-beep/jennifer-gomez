@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jennifer Gomez | Contadora de Costos y Especialista en Manufactura</title>
+  <title>Jennifer Gomez | Contadora de Costos, SAP FI/CO & Business Intelligence (Power BI)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -12,7 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <script>
     tailwind.config = {
       theme: {
@@ -43,7 +42,6 @@
       }
     }
   </script>
-
   <style>
     /* Fondo ejecutivo con retícula sutil */
     .bg-financial-grid {
@@ -51,7 +49,6 @@
       background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-
     /* Estilo personalizado para controles deslizantes (sliders) */
     input[type="range"] {
       -webkit-appearance: none;
@@ -78,7 +75,6 @@
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.15);
     }
-
     /* Estilos limpios para impresión / Guardar como PDF */
     @media print {
       .no-print {
@@ -103,7 +99,6 @@
   </style>
 </head>
 <body class="bg-warmbg text-slate-800 font-sans antialiased selection:bg-emeraldacc-600 selection:text-white">
-
   <!-- Notificación visual (Toast sin alert()) -->
   <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
     <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-emeraldacc-500/40 flex items-center gap-3 text-sm font-medium">
@@ -124,18 +119,20 @@
         </div>
         <div class="hidden sm:block">
           <span class="font-display font-bold text-navy-900 text-sm block leading-none">JENNIFER GOMEZ</span>
-          <span class="text-[11px] text-slate-500 font-medium" data-i18n="nav_sub">Contabilidad de Costos y SAP FI/CO</span>
+          <span class="text-[11px] text-slate-500 font-medium" data-i18n="nav_sub">Contabilidad de Costos, SAP FI/CO & Power BI</span>
         </div>
       </a>
-
       <!-- Enlaces de navegación -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
         <a href="#impact" class="hover:text-navy-900 transition" data-i18n="nav_impact">Métricas Clave</a>
-        <a href="#experience" class="hover:text-navy-900 transition" data-i18n="nav_experience">Trayectoria y Casos</a>
+        <a href="#powerbi-portfolio" class="hover:text-navy-900 transition flex items-center gap-1.5 text-navy-900 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span data-i18n="nav_bi">Portafolio Power BI</span>
+        </a>
+        <a href="#experience" class="hover:text-navy-900 transition" data-i18n="nav_experience">Trayectoria</a>
         <a href="#sandbox" class="hover:text-navy-900 transition" data-i18n="nav_sandbox">Simulador de Costos</a>
-        <a href="#credentials" class="hover:text-navy-900 transition" data-i18n="nav_credentials">Competencias y Formación</a>
+        <a href="#credentials" class="hover:text-navy-900 transition" data-i18n="nav_credentials">Competencias</a>
       </nav>
-
       <!-- Selector ES / EN y botón rápido PDF -->
       <div class="flex items-center gap-2 sm:gap-3">
         <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Selector de idioma">
@@ -146,7 +143,6 @@
             EN
           </button>
         </div>
-
         <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slateb-100 hover:bg-slateb-600 text-navy-900 hover:text-white text-xs font-semibold transition cursor-pointer">
           <i class="fa-solid fa-file-pdf"></i>
           <span data-i18n="btn_pdf">PDF</span>
@@ -172,14 +168,13 @@
               <span data-i18n="badge_cpa">Ciudadana Mexicana • CPA con Cédula SEP</span>
             </span>
           </div>
-
           <!-- Nombre y Título -->
           <div>
             <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
               JENNIFER GOMEZ
             </h1>
             <p class="mt-2 text-lg sm:text-xl font-semibold text-emeraldacc-500" data-i18n="hero_role">
-              Contadora de Costos | Especialista en Costos e Inventarios de Manufactura
+              Contadora de Costos | Especialista en Manufactura, SAP FI/CO & Power BI
             </p>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 font-medium flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>+507 6321-2451</span>
@@ -189,31 +184,26 @@
               <span data-i18n="hero_meta">Ciudadana mexicana (CPA con Cédula SEP) | Modalidad Remota</span>
             </p>
           </div>
-
           <!-- Resumen Ejecutivo -->
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl" data-i18n="hero_summary">
-            Contadora Pública con más de 15 años de experiencia conectando datos operativos y de producción con reportes financieros para proteger márgenes, controlar valuación de inventarios (BOM/WIP/COGS) y analizar variaciones. Trayectoria comprobada liderando la puesta en marcha (Go-Live) de SAP S/4HANA en 90 días, reduciendo anticipos a proveedores de USD 40M a USD 5M y optimizando la rentabilidad y rotación de inventarios en plantas de manufactura y emprendimientos ágiles.
+            Contadora Pública con más de 15 años de experiencia conectando datos operativos y de producción con reportes financieros y tableros ejecutivos en Power BI para proteger márgenes, controlar valuación de inventarios (BOM/WIP/COGS) y analizar variaciones. Trayectoria comprobada liderando la puesta en marcha (Go-Live) de SAP S/4HANA en 90 días, reduciendo anticipos a proveedores de USD 40M a USD 5M y optimizando la rentabilidad y rotación de inventarios en plantas de manufactura y negocios comerciales.
           </p>
-
           <!-- Botones de Acción Rápida -->
           <div class="pt-2 flex flex-wrap items-center gap-3 no-print">
+            <a href="#powerbi-portfolio" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-sm shadow-lg shadow-amber-500/20 transition">
+              <i class="fa-solid fa-chart-column"></i>
+              <span data-i18n="cta_bi">Ver Dashboards Power BI</span>
+            </a>
             <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emeraldacc-600 hover:bg-emeraldacc-500 text-white font-bold text-sm shadow-lg shadow-emeraldacc-600/25 transition cursor-pointer">
               <i class="fa-regular fa-copy"></i>
               <span data-i18n="cta_copy_email">Copiar Correo</span>
             </button>
-
-            <a href="https://wa.me/50763212451?text=Hola%20Jennifer%2C%20revis%C3%A9%20tu%20CV%20interactivo%20y%20portafolio%20de%20Contabilidad%20de%20Costos%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition">
+            <a href="https://wa.me/50763212451?text=Hola%20Jennifer%2C%20revis%C3%A9%20tu%20CV%20interactivo%20y%20portafolio%20de%20Contabilidad%20de%20Costos%20y%20Power%20BI%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition">
               <i class="fa-brands fa-whatsapp text-emeraldacc-500 text-base"></i>
               <span data-i18n="cta_whatsapp">Contactar por WhatsApp</span>
             </a>
-
-            <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-600/60 font-semibold text-sm transition cursor-pointer">
-              <i class="fa-solid fa-print"></i>
-              <span data-i18n="cta_print">Imprimir / Guardar PDF</span>
-            </button>
           </div>
         </div>
-
         <!-- Columna Derecha: Ficha Ejecutiva de Contacto -->
         <div class="lg:col-span-4">
           <div class="bg-navy-800/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 shadow-xl space-y-4">
@@ -221,7 +211,6 @@
               <span class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="card_contact_title">Ficha Ejecutiva</span>
               <span class="text-xs font-semibold text-emeraldacc-500">ES / EN</span>
             </div>
-
             <ul class="space-y-3 text-sm">
               <li class="flex items-start gap-3">
                 <i class="fa-solid fa-envelope text-emeraldacc-500 mt-1"></i>
@@ -248,7 +237,7 @@
                 <i class="fa-solid fa-layer-group text-emeraldacc-500 mt-1"></i>
                 <div>
                   <span class="block text-xs text-slate-400" data-i18n="label_erp">Stack Principal</span>
-                  <span class="font-medium text-white">SAP S/4HANA (FI/CO), B1, Excel Avanzado</span>
+                  <span class="font-medium text-white">SAP S/4HANA (FI/CO), Power BI, Power Query, Excel</span>
                 </div>
               </li>
             </ul>
@@ -272,7 +261,6 @@
           De experiencia en Costos, Manufactura y Finanzas
         </p>
       </div>
-
       <!-- KPI 2: 90 Días -->
       <div onclick="filterAndScroll('sap')" class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/90 hover:border-emeraldacc-600 hover:-translate-y-1 transition-all duration-200 cursor-pointer group">
         <div class="flex items-center justify-between mb-2">
@@ -284,7 +272,6 @@
           Puesta en marcha (Go-Live) de SAP S/4HANA
         </p>
       </div>
-
       <!-- KPI 3: USD 40M -> 5M -->
       <div onclick="filterAndScroll('sap')" class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/90 hover:border-emeraldacc-600 hover:-translate-y-1 transition-all duration-200 cursor-pointer group">
         <div class="flex items-center justify-between mb-2">
@@ -296,7 +283,6 @@
           Reducción en anticipos a proveedores
         </p>
       </div>
-
       <!-- KPI 4: +10% / +25% -->
       <div onclick="filterAndScroll('sap')" class="bg-white rounded-2xl p-5 shadow-md border border-slate-200/90 hover:border-emeraldacc-600 hover:-translate-y-1 transition-all duration-200 cursor-pointer group">
         <div class="flex items-center justify-between mb-2">
@@ -311,8 +297,299 @@
     </div>
   </section>
 
-  <!-- 4. Trayectoria y Casos de Éxito con Filtros Interactivos -->
-  <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+  <!-- 4. Portafolio de Inteligencia de Negocios (Power BI) con las 2 Prácticas Reales -->
+  <section id="powerbi-portfolio" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-full mb-2">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span data-i18n="bi_kicker">Business Intelligence & Data Analytics</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900" data-i18n="bi_title">
+          Portafolio de Proyectos en Power BI
+        </h2>
+        <p class="text-sm text-slate-600 mt-1 max-w-2xl" data-i18n="bi_sub">
+          Modelos de datos en esquema estrella, limpieza ETL en Power Query y tableros ejecutivos diseñados para visualizar rentabilidad real, variaciones de costos y desempeño por producto.
+        </p>
+      </div>
+      <!-- Selector de Proyecto Activo -->
+      <div class="inline-flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-2xl no-print" role="tablist">
+        <button onclick="selectBIProject('industrial')" id="bi-tab-industrial" class="bi-tab px-4 py-2 rounded-xl text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emeraldacc-500"></span>
+          <span data-i18n="bi_tab_ind">1. Control de Costos Industriales</span>
+        </button>
+        <button onclick="selectBIProject('hc')" id="bi-tab-hc" class="bi-tab px-4 py-2 rounded-xl text-xs font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer flex items-center gap-2">
+          <i class="fa-solid fa-mug-hot text-amber-600"></i>
+          <span data-i18n="bi_tab_hc">2. Healthy Corner & True Brew</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PROYECTO 1 (DESTACADO POR DEFECTO): Control de Costos Industriales -->
+    <div id="bi-project-industrial" class="bi-panel bg-white rounded-3xl shadow-lg border border-slate-200/90 overflow-hidden">
+      <div class="bg-navy-900 text-white px-6 py-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-emeraldacc-600/25 text-emeraldacc-500 border border-emeraldacc-500/30" data-i18n="bi_ind_badge">
+              Caso Manufactura • Costeo Estándar vs. Real
+            </span>
+            <span class="text-slate-300 font-medium">Power BI • Star Schema • DAX • Variance Analysis</span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold mt-1.5" data-i18n="bi_ind_title">
+            Control de Costos Industriales, Variaciones y Rentabilidad por Producto
+          </h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="toggleEmbedMode('ind', 'preview')" id="btn-ind-preview" class="px-3.5 py-2 rounded-xl bg-emeraldacc-600 text-white text-xs font-bold transition cursor-pointer">
+            <i class="fa-solid fa-table-columns mr-1.5"></i>
+            <span data-i18n="bi_btn_preview">Vista Ejecutiva</span>
+          </button>
+          <button onclick="toggleEmbedMode('ind', 'live')" id="btn-ind-live" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition cursor-pointer">
+            <i class="fa-solid fa-up-right-from-square mr-1.5"></i>
+            <span data-i18n="bi_btn_live">Power BI Web (Embed)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="ind-view-preview" class="p-6 sm:p-8 space-y-6">
+        <!-- Fila de 5 KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="bg-warmbg p-4 rounded-2xl border border-slate-200/90">
+            <span class="block text-[11px] font-semibold text-slate-500" data-i18n="ind_kpi1">Ventas Totales</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">$464.88 mil</span>
+            <span class="block text-[10px] text-slate-400 font-mono mt-0.5">$464,883.42</span>
+          </div>
+          <div class="bg-warmbg p-4 rounded-2xl border border-slate-200/90">
+            <span class="block text-[11px] font-semibold text-slate-500" data-i18n="ind_kpi2">Costo Real Total</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">$337.36 mil</span>
+            <span class="block text-[10px] text-slate-400 font-mono mt-0.5">$337,356.66</span>
+          </div>
+          <div class="bg-warmbg p-4 rounded-2xl border border-slate-200/90">
+            <span class="block text-[11px] font-semibold text-slate-500" data-i18n="ind_kpi3">Costo Estándar Total</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-slateb-600">$307.78 mil</span>
+            <span class="block text-[10px] text-slate-400 font-mono mt-0.5">$307,777.90</span>
+          </div>
+          <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200/90">
+            <span class="block text-[11px] font-semibold text-amber-800" data-i18n="ind_kpi4">Variación (%)</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-amber-700">+9.61 %</span>
+            <span class="block text-[10px] text-amber-700/80 font-mono mt-0.5">+$29,578.76</span>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-navy-900 text-white p-4 rounded-2xl">
+            <span class="block text-[11px] font-semibold text-slate-300" data-i18n="ind_kpi5">Margen Real (%)</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-emeraldacc-500">27.43 %</span>
+            <span class="block text-[10px] text-slate-300 mt-0.5" data-i18n="ind_kpi5_sub">10 SKUs analizados</span>
+          </div>
+        </div>
+
+        <!-- Grid principal: Tabla de Costos y Variaciones + Gráfico Margen Real vs Participación -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Tabla Detallada por Producto (7 cols) -->
+          <div class="lg:col-span-7 bg-warmbg rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="px-4 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-navy-900" data-i18n="ind_tbl_title">Matriz de Costos, Variaciones y Margen por SKU</span>
+              <select id="ind-sku-filter" onchange="renderIndustrialVisuals()" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-navy-900 focus:outline-none focus:border-emeraldacc-600 cursor-pointer">
+                <option value="all" data-i18n="ind_f_all">Todos los productos (10)</option>
+                <option value="overrun" data-i18n="ind_f_over">Sobrecosto > 10% (Alerta)</option>
+                <option value="highmargin" data-i18n="ind_f_hm">Margen Real ≥ 28%</option>
+                <option value="favorable" data-i18n="ind_f_fav">Variación Favorable (< 0%)</option>
+              </select>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-navy-900 text-white text-[11px]">
+                    <th class="py-2.5 px-3 font-semibold" data-i18n="th_prod">Producto</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_sales">Ventas</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_std">Estándar</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_act">Real</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_var_d">Var. $</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_var_p">Var. %</th>
+                    <th class="py-2.5 px-3 text-right font-semibold" data-i18n="th_gm">Margen</th>
+                  </tr>
+                </thead>
+                <tbody id="ind-table-body" class="divide-y divide-slate-200/80 bg-white font-mono text-[11px]"></tbody>
+                <tfoot>
+                  <tr class="bg-slate-100 font-bold text-navy-900 border-t-2 border-slate-300 font-mono text-[11px]">
+                    <td class="py-2.5 px-3 font-sans" data-i18n="th_total">Total Portafolio</td>
+                    <td class="py-2.5 px-2.5 text-right">$464,883.42</td>
+                    <td class="py-2.5 px-2.5 text-right">$307,777.90</td>
+                    <td class="py-2.5 px-2.5 text-right">$337,356.66</td>
+                    <td class="py-2.5 px-2.5 text-right text-amber-700">$29,578.76</td>
+                    <td class="py-2.5 px-2.5 text-right text-amber-700">9.61%</td>
+                    <td class="py-2.5 px-3 text-right text-emeraldacc-600">27.43%</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Gráfico Comparativo: Margen Real (%) vs Participación en Ventas (%) (5 cols) -->
+          <div class="lg:col-span-5 bg-warmbg rounded-2xl border border-slate-200 p-4 space-y-3">
+            <div class="border-b border-slate-200 pb-2.5">
+              <span class="text-xs font-bold text-navy-900 block" data-i18n="ind_chart_title">Margen Real (%) vs. Participación en Ventas (%)</span>
+              <div class="flex items-center gap-4 mt-1.5 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1.5 text-slate-700">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-emeraldacc-600"></span>
+                  <span data-i18n="ind_leg_gm">Margen Real (%)</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-slate-700">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-navy-900"></span>
+                  <span data-i18n="ind_leg_share">Participación Ventas (%)</span>
+                </span>
+              </div>
+            </div>
+            <div id="ind-bars-container" class="space-y-3 max-h-[360px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Ficha Ejecutiva de Hallazgos de este Dashboard -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/90 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 text-sm"></i>
+            <div data-i18n="ind_ins_1">
+              <strong>Foco de Sobrecosto:</strong> <em>Módulo Bomba Dosificadora</em> concentra el 30.07% de las ventas y presenta una desviación desfavorable de +$10,621.55 (+11.54%).
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-0.5 text-sm"></i>
+            <div data-i18n="ind_ins_2">
+              <strong>Producto Estrella:</strong> <em>Kit Filtración Compacto</em> lidera la rentabilidad con <strong>36.94%</strong> de margen real y es el único SKU con ahorro vs. estándar (-1.73% / -$754.80).
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-layer-group text-slateb-600 mt-0.5 text-sm"></i>
+            <div data-i18n="ind_ins_3">
+              <strong>Arquitectura BI:</strong> Esquema estrella con medidas DAX de variación absoluta/relativa, costo unitario ponderado y participación por línea.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modo Embed Power BI Service para Práctica Industrial -->
+      <div id="ind-view-live" class="hidden p-6 sm:p-8 bg-slate-900 text-white">
+        <!-- INSTRUCCIÓN: Cuando publiques este reporte en Power BI Service, reemplaza este bloque por tu <iframe src="TU_URL_POWER_BI" class="w-full h-[500px] rounded-xl border-0" allowfullscreen="true"></iframe> -->
+        <div class="aspect-video w-full max-h-[420px] rounded-2xl bg-navy-800/90 border-2 border-dashed border-slate-600 flex flex-col items-center justify-center p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-plug text-xl"></i>
+          </div>
+          <h4 class="font-display font-bold text-base text-white" data-i18n="bi_embed_ready_title">Espacio listo para tu enlace interactivo de Power BI Service</h4>
+          <p class="text-xs text-slate-300 max-w-md mt-1.5 leading-relaxed" data-i18n="bi_embed_ready_desc">
+            En Power BI Service ve a <strong>Archivo → Insertar informe → Publicar en la web</strong>, copia la URL y pégala en el atributo <code>src</code> del <code>&lt;iframe&gt;</code> de esta sección para que los reclutadores interactúen en vivo.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROYECTO 2: Healthy Corner & True Brew -->
+    <div id="bi-project-hc" class="bi-panel hidden bg-white rounded-3xl shadow-lg border border-slate-200/90 overflow-hidden">
+      <div class="bg-navy-900 text-white px-6 py-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-emeraldacc-600/25 text-emeraldacc-500 border border-emeraldacc-500/30" data-i18n="bi_hc_badge">
+              Caso Retail & Alimentos • Análisis de Portafolio
+            </span>
+            <span class="text-slate-300 font-medium">Power BI • Power Query • DAX • Category Margin</span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold mt-1.5" data-i18n="bi_hc_title">
+            Análisis de Márgenes y Rentabilidad por Categoría — Healthy Corner & True Brew
+          </h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="toggleEmbedMode('hc', 'preview')" id="btn-hc-preview" class="px-3.5 py-2 rounded-xl bg-emeraldacc-600 text-white text-xs font-bold transition cursor-pointer">
+            <i class="fa-solid fa-eye mr-1.5"></i>
+            <span data-i18n="bi_btn_preview">Vista Ejecutiva</span>
+          </button>
+          <button onclick="toggleEmbedMode('hc', 'live')" id="btn-hc-live" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition cursor-pointer">
+            <i class="fa-solid fa-up-right-from-square mr-1.5"></i>
+            <span data-i18n="bi_btn_live">Power BI Web (Embed)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Columna Izquierda: Ficha Técnica y Hallazgos de Negocio (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slateb-600 mb-1.5" data-i18n="bi_lbl_problem">Objetivo del Tablero</h4>
+            <p class="text-sm text-slate-700 leading-relaxed" data-i18n="bi_hc_problem">
+              Evaluar el margen unitario porcentual por categoría y producto en las líneas de negocio Healthy Corner y True Brew, identificando qué familias aportan mayor rentabilidad para priorizar promociones, combos y ajustes de precios.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900" data-i18n="bi_lbl_arch">Arquitectura y Modelado en Power BI</h4>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-database text-emeraldacc-600 mt-0.5"></i>
+                <span data-i18n="bi_hc_arch1"><strong>Modelo de Datos:</strong> Tabla maestra de Catálogo (Categoría, Producto, Marca, Tamaño oz, Precio lista, Costo unitario y Margen unitario %).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-code text-emeraldacc-600 mt-0.5"></i>
+                <span data-i18n="bi_hc_arch2"><strong>Transformación y DAX:</strong> Limpieza de tipos de datos en Power Query, formato porcentual estandarizado y ranking dinámico por categoría.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+                <span data-i18n="bi_hc_arch3"><strong>Hallazgo Clave:</strong> Margen promedio global de <strong>76.0%</strong>, liderado por Cafés Calientes (<strong>87.0%</strong>), Bebidas Refrescantes (<strong>83.0%</strong>) y Panadería / Dulce de Zanahoria (<strong>83.0%</strong>).</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Mini KPIs del Dashboard -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-navy-900 text-white p-3 rounded-xl text-center">
+              <span class="block text-[10px] text-slate-300 uppercase" data-i18n="bi_hc_kpi1_lbl">Margen Prom.</span>
+              <span class="font-display text-lg font-extrabold text-emeraldacc-500">76.0%</span>
+            </div>
+            <div class="bg-slateb-100 text-navy-900 p-3 rounded-xl text-center">
+              <span class="block text-[10px] text-slate-600 uppercase" data-i18n="bi_hc_kpi2_lbl">Top Categoría</span>
+              <span class="font-display text-lg font-extrabold">87.0%</span>
+            </div>
+            <div class="bg-slateb-100 text-navy-900 p-3 rounded-xl text-center">
+              <span class="block text-[10px] text-slate-600 uppercase" data-i18n="bi_hc_kpi3_lbl">Categorías</span>
+              <span class="font-display text-lg font-extrabold">8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Visualización Interactiva del Reporte (7 cols) -->
+        <div class="lg:col-span-7">
+          <div id="hc-view-preview" class="bg-warmbg rounded-2xl border border-slate-200 p-5 shadow-inner">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+              <div>
+                <span class="text-xs font-bold text-navy-900 block" data-i18n="bi_chart_title">Promedio de Margen Unitario (%) por Categoría</span>
+                <span class="text-[11px] text-slate-500" data-i18n="bi_chart_sub">Datos extraídos del modelo Power BI: Healthy Corner & True Brew</span>
+              </div>
+              <select id="hc-category-filter" onchange="renderHCChart()" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-navy-900 focus:outline-none focus:border-emeraldacc-600 cursor-pointer">
+                <option value="all" data-i18n="bi_filter_all">Todas las categorías (8)</option>
+                <option value="high" data-i18n="bi_filter_high">Margen Alto (≥ 80%)</option>
+                <option value="mid" data-i18n="bi_filter_mid">Oportunidad de Optimización (&lt; 80%)</option>
+              </select>
+            </div>
+            <div id="hc-bars-container" class="space-y-2.5"></div>
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-navy-900 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+              <span data-i18n="bi_table_total">Total Promedio General (Catálogo)</span>
+              <span class="text-emeraldacc-600 font-mono text-sm">76.0%</span>
+            </div>
+          </div>
+
+          <div id="hc-view-live" class="hidden bg-slate-900 rounded-2xl border border-slate-700 p-6 text-white space-y-4">
+            <div class="aspect-video w-full rounded-xl bg-navy-800/90 border-2 border-dashed border-slate-600 flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-plug text-xl"></i>
+              </div>
+              <h4 class="font-display font-bold text-base text-white" data-i18n="bi_embed_ready_title">Espacio listo para tu enlace interactivo de Power BI Service</h4>
+              <p class="text-xs text-slate-300 max-w-md mt-1.5 leading-relaxed" data-i18n="bi_embed_ready_desc">
+                En Power BI Service ve a <strong>Archivo → Insertar informe → Publicar en la web</strong>, copia la URL y pégala en el atributo <code>src</code> del <code>&lt;iframe&gt;</code> de esta sección para que los reclutadores interactúen en vivo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Trayectoria y Casos de Éxito con Filtros Interactivos -->
+  <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-emeraldacc-600" data-i18n="sec_exp_kicker">Experiencia y Resultados</span>
@@ -320,10 +597,9 @@
           Trayectoria y Casos de Éxito
         </h2>
         <p class="text-sm text-slate-600 mt-1" data-i18n="sec_exp_sub">
-          Filtra entre liderazgo corporativo en SAP y manufactura o proyectos actuales de emprendimiento y operación digital.
+          Filtra entre liderazgo corporativo en SAP y manufactura o proyectos actuales de consultoría BI y operación digital.
         </p>
       </div>
-
       <!-- Filtros Interactivos -->
       <div class="inline-flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-2xl no-print" role="tablist">
         <button onclick="filterProjects('all')" id="tab-all" class="filter-tab px-4 py-2 rounded-xl text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer" data-i18n="tab_all">
@@ -333,11 +609,10 @@
           SAP y Manufactura (3)
         </button>
         <button onclick="filterProjects('venture')" id="tab-venture" class="filter-tab px-4 py-2 rounded-xl text-xs font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer" data-i18n="tab_venture">
-          Emprendimiento y Operación Digital (2)
+          BI, Consultoría y Operación (2)
         </button>
       </div>
     </div>
-
     <!-- Tarjetas de Experiencia -->
     <div id="projects-grid" class="space-y-5">
       <!-- 1. Hackflix Lab -->
@@ -347,10 +622,10 @@
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-display text-xl font-bold text-navy-900">Hackflix Lab</h3>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emeraldacc-50 text-emeraldacc-600 border border-emeraldacc-600/20" data-i18n="tag_venture">
-                Emprendimiento y Operación Digital
+                BI, Consultoría y Operación
               </span>
             </div>
-            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_hackflix">Fundadora y CEO</p>
+            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_hackflix">Fundadora y Consultora de Inteligencia de Negocios y Finanzas</p>
           </div>
           <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
             <i class="fa-regular fa-calendar mr-1.5 text-slateb-600"></i>
@@ -364,11 +639,10 @@
           </li>
           <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
-            <span data-i18n="hackflix_b2">Diseño de flujos estructurados de seguimiento de costos, precios y rentabilidad para respaldar decisiones basadas en datos reales.</span>
+            <span data-i18n="hackflix_b2">Diseño de modelos en esquema estrella, limpieza ETL en Power Query y tableros ejecutivos en Power BI y Excel avanzado para seguimiento de costos, precios y rentabilidad.</span>
           </li>
         </ul>
       </article>
-
       <!-- 2. Healthy Corner + True Brew -->
       <article data-category="venture" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
@@ -376,10 +650,10 @@
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="font-display text-xl font-bold text-navy-900">Healthy Corner + True Brew</h3>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emeraldacc-50 text-emeraldacc-600 border border-emeraldacc-600/20" data-i18n="tag_venture2">
-                Emprendimiento y Operación Digital
+                BI, Consultoría y Operación
               </span>
             </div>
-            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_hc">Cofundadora / Operaciones y Pedidos Digitales</p>
+            <p class="text-sm font-semibold text-slateb-600 mt-0.5" data-i18n="role_hc">Cofundadora / Operaciones, Costos y Pedidos Digitales</p>
           </div>
           <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-center">
             <i class="fa-regular fa-calendar mr-1.5 text-slateb-600"></i>
@@ -389,15 +663,14 @@
         <ul class="mt-4 space-y-2.5 text-sm text-slate-700 leading-relaxed">
           <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
-            <span data-i18n="hc_b1">Diseño y lanzamiento de flujo digital de pedidos "Para llevar" (pickup) con menú web y cierre automatizado por WhatsApp.</span>
+            <span data-i18n="hc_b1">Diseño y lanzamiento de flujo digital de pedidos "Para llevar" (pickup) con menú web, cierre automatizado por WhatsApp y control de márgenes por producto en Power BI.</span>
           </li>
           <li class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-1 text-xs"></i>
-            <span data-i18n="hc_b2">Definición de límites operativos priorizando retiro en local según capacidad vehicular y de recursos, además de analítica web y señalética QR para captar y medir tráfico local.</span>
+            <span data-i18n="hc_b2">Definición de límites operativos priorizando retiro en local según capacidad de recursos, además de analítica web y señalética QR para captar y medir tráfico local.</span>
           </li>
         </ul>
       </article>
-
       <!-- 3. ASW Group -->
       <article data-category="sap" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
@@ -426,7 +699,6 @@
           </li>
         </ul>
       </article>
-
       <!-- 4. Muva Group -->
       <article data-category="sap" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
@@ -451,7 +723,6 @@
           </li>
         </ul>
       </article>
-
       <!-- 5. Regal Springs México -->
       <article data-category="sap" class="project-card bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/90 hover:border-slateb-500 transition">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
@@ -487,7 +758,7 @@
     </div>
   </section>
 
-  <!-- 5. Simulador Interactivo de Costos, Variaciones y Márgenes -->
+  <!-- 6. Simulador Interactivo de Costos, Variaciones y Márgenes -->
   <section id="sandbox" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
       <!-- Encabezado del Simulador -->
@@ -505,7 +776,6 @@
           Restablecer Valores
         </button>
       </div>
-
       <!-- Cuerpo del Simulador -->
       <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Columna de Controles (Sliders) -->
@@ -513,7 +783,6 @@
           <p class="text-xs sm:text-sm text-slate-600" data-i18n="sim_desc">
             Ajusta el Precio de Venta Unitario, el Costo Estándar (BOM + Mano de Obra + GIF), la Variación de Costo (%) y el Volumen de Unidades para visualizar en tiempo real el impacto en COGS, Utilidad Bruta y Margen Bruto.
           </p>
-
           <!-- Control 1: Precio de Venta Unitario -->
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
             <div class="flex justify-between text-xs font-bold text-navy-900 mb-1.5">
@@ -522,7 +791,6 @@
             </div>
             <input type="range" id="input-price" min="25" max="120" step="1" value="50" oninput="updateSimulator()" class="w-full" />
           </div>
-
           <!-- Control 2: Costo Estándar Unitario -->
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
             <div class="flex justify-between text-xs font-bold text-navy-900 mb-1.5">
@@ -531,7 +799,6 @@
             </div>
             <input type="range" id="input-std" min="10" max="80" step="0.5" value="30" oninput="updateSimulator()" class="w-full" />
           </div>
-
           <!-- Control 3: Variación de Costo (%) -->
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
             <div class="flex justify-between text-xs font-bold text-navy-900 mb-1.5">
@@ -545,7 +812,6 @@
               <span data-i18n="sim_unfav">+20% Desfavorable (Sobrecosto)</span>
             </div>
           </div>
-
           <!-- Control 4: Volumen de Unidades -->
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
             <div class="flex justify-between text-xs font-bold text-navy-900 mb-1.5">
@@ -555,7 +821,6 @@
             <input type="range" id="input-vol" min="1000" max="50000" step="500" value="10000" oninput="updateSimulator()" class="w-full" />
           </div>
         </div>
-
         <!-- Columna de Resultados en Tiempo Real -->
         <div class="lg:col-span-5 bg-warmbg rounded-2xl p-6 border border-slate-200 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 pb-3">
@@ -564,7 +829,6 @@
               Variación Desfavorable
             </span>
           </div>
-
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
               <span class="block text-[11px] font-medium text-slate-500" data-i18n="sim_out_actual_unit">Costo Real Unitario</span>
@@ -583,7 +847,6 @@
               <span id="out-var-dollar" class="font-display text-lg font-bold text-rose-600">-$12,000</span>
             </div>
           </div>
-
           <!-- Utilidad Bruta y Margen Bruto % -->
           <div class="bg-navy-900 text-white p-5 rounded-2xl flex items-center justify-between">
             <div>
@@ -595,7 +858,6 @@
               <span id="out-gm-pct" class="font-display text-2xl font-extrabold text-emeraldacc-500">37.6%</span>
             </div>
           </div>
-
           <!-- Barra visual dinámica COGS vs Margen Bruto -->
           <div>
             <div class="flex justify-between text-[11px] font-semibold text-slate-500 mb-1">
@@ -607,7 +869,6 @@
               <div id="bar-gm" class="bg-emeraldacc-600 h-full transition-all duration-200" style="width: 37.6%"></div>
             </div>
           </div>
-
           <!-- Interpretación Ejecutiva Automática -->
           <div id="exec-insight-box" class="bg-amber-50 border border-amber-200/90 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5">
             <i class="fa-solid fa-lightbulb text-amber-600 mt-0.5 text-sm"></i>
@@ -623,7 +884,7 @@
     </div>
   </section>
 
-  <!-- 6. Competencias Clave, Sistemas ERP y Formación -->
+  <!-- 7. Competencias Clave, Sistemas ERP y Formación -->
   <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
     <div class="mb-8">
       <span class="text-xs font-bold uppercase tracking-wider text-emeraldacc-600" data-i18n="sec_cred_kicker">Especialización Técnica y Académica</span>
@@ -631,7 +892,6 @@
         Competencias Clave, Sistemas ERP y Formación
       </h2>
     </div>
-
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <!-- Columna 1: Contabilidad de Costos -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/90">
@@ -650,23 +910,22 @@
           <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_6">NIIF / IFRS</span>
         </div>
       </div>
-
       <!-- Columna 2: Sistemas ERP y Analítica -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/90">
         <div class="w-10 h-10 rounded-xl bg-emeraldacc-50 text-emeraldacc-600 flex items-center justify-center mb-4">
           <i class="fa-solid fa-server text-lg"></i>
         </div>
         <h3 class="font-display text-lg font-bold text-navy-900 mb-3" data-i18n="cred_col2_title">
-          Sistemas ERP y Analítica Digital
+          Sistemas ERP y Business Intelligence
         </h3>
         <div class="flex flex-wrap gap-2">
           <span class="px-3 py-1.5 rounded-xl bg-navy-900 text-white text-xs font-semibold">SAP S/4HANA FI/CO</span>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-800 border border-amber-500/30 text-xs font-bold">Power BI & DAX</span>
+          <span class="px-3 py-1.5 rounded-xl bg-slateb-100 text-navy-900 text-xs font-semibold">Power Query (ETL)</span>
           <span class="px-3 py-1.5 rounded-xl bg-slateb-100 text-navy-900 text-xs font-semibold">SAP Business One</span>
           <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_excel">Excel Avanzado</span>
-          <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_analytics">Analítica Web</span>
         </div>
       </div>
-
       <!-- Columna 3: Formación e Idiomas -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/90 flex flex-col justify-between">
         <div>
@@ -702,10 +961,9 @@
       <div class="text-center sm:text-left">
         <p class="font-display font-bold text-white text-base">JENNIFER GOMEZ</p>
         <p class="text-xs text-slate-400 mt-0.5" data-i18n="footer_sub">
-          Contadora de Costos | Especialista en Costos e Inventarios de Manufactura
+          Contadora de Costos | Especialista en Manufactura, SAP FI/CO & Power BI
         </p>
       </div>
-
       <div class="flex flex-wrap items-center justify-center gap-3 no-print">
         <button onclick="copyEmail()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer">
           jennifer.gomez2016@hotmail.com
@@ -717,26 +975,175 @@
     </div>
   </footer>
 
-  <!-- JavaScript Interactivo: Idioma (ES por defecto / EN), Filtros, Copiar Correo y Simulador -->
+  <!-- JavaScript Interactivo: Idioma (ES / EN), Portafolio Power BI (2 Prácticas), Filtros y Simulador -->
   <script>
     let currentLang = 'es';
 
+    // Datos de la Práctica Industrial en Power BI
+    const industrialProductsData = [
+      { nameEs: "Módulo Bomba Dosificadora", nameEn: "Dosing Pump Module", sales: 139810.71, std: 92081.00, actual: 102702.55, varDollar: 10621.55, varPct: 11.54, marginPct: 26.54, sharePct: 30.07 },
+      { nameEs: "Sellador Industrial 20L", nameEn: "Industrial Sealer 20L", sales: 78389.06, std: 51828.00, actual: 57007.32, varDollar: 5179.32, varPct: 9.99, marginPct: 27.28, sharePct: 16.86 },
+      { nameEs: "Kit Filtración Compacto", nameEn: "Compact Filtration Kit", sales: 67922.06, std: 43589.60, actual: 42834.80, varDollar: -754.80, varPct: -1.73, marginPct: 36.94, sharePct: 14.61 },
+      { nameEs: "Unidad Control Electrónico IP65", nameEn: "IP65 Electronic Control Unit", sales: 64468.59, std: 41925.00, actual: 47962.43, varDollar: 6037.43, varPct: 14.40, marginPct: 25.60, sharePct: 13.87 },
+      { nameEs: "Válvula de Acero Inoxidable 2\"", nameEn: "2\" Stainless Steel Valve", sales: 38498.58, std: 26713.20, actual: 29442.55, varDollar: 2729.35, varPct: 10.22, marginPct: 23.52, sharePct: 8.28 },
+      { nameEs: "Carcasa Fundida Aluminio", nameEn: "Cast Aluminum Housing", sales: 30775.97, std: 21240.00, actual: 24226.00, varDollar: 2986.00, varPct: 14.06, marginPct: 21.28, sharePct: 6.62 },
+      { nameEs: "Soporte Estructural Estampado", nameEn: "Stamped Structural Bracket", sales: 16567.02, std: 11605.10, actual: 12547.82, varDollar: 942.72, varPct: 8.12, marginPct: 24.26, sharePct: 3.56 },
+      { nameEs: "Caja Corrugada Alta Resistencia", nameEn: "Heavy-Duty Corrugated Box", sales: 14179.20, std: 9366.40, actual: 10119.70, varDollar: 753.30, varPct: 8.04, marginPct: 28.63, sharePct: 3.05 },
+      { nameEs: "Bolsa Laminada Barrera Térmica", nameEn: "Thermal Barrier Laminated Bag", sales: 10358.69, std: 6845.60, actual: 7898.67, varDollar: 1053.07, varPct: 15.38, marginPct: 23.75, sharePct: 2.23 },
+      { nameEs: "Etiqueta Térmica Industrial", nameEn: "Industrial Thermal Label", sales: 3913.54, std: 2584.00, actual: 2614.82, varDollar: 30.82, varPct: 1.19, marginPct: 33.19, sharePct: 0.84 }
+    ];
+
+    function renderIndustrialVisuals() {
+      const tbody = document.getElementById('ind-table-body');
+      const barsContainer = document.getElementById('ind-bars-container');
+      const filter = document.getElementById('ind-sku-filter').value;
+      if (!tbody || !barsContainer) return;
+
+      const filtered = industrialProductsData.filter(item => {
+        if (filter === 'overrun') return item.varPct > 10;
+        if (filter === 'highmargin') return item.marginPct >= 28;
+        if (filter === 'favorable') return item.varPct < 0;
+        return true;
+      });
+
+      const fmtNum = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      tbody.innerHTML = filtered.map(item => {
+        const name = currentLang === 'es' ? item.nameEs : item.nameEn;
+        const isFav = item.varDollar < 0;
+        const varDollarStr = isFav ? `($${fmtNum(Math.abs(item.varDollar))})` : `$${fmtNum(item.varDollar)}`;
+        const varColor = isFav ? 'text-emeraldacc-600 font-bold' : (item.varPct > 10 ? 'text-rose-600 font-bold' : 'text-amber-700');
+        const gmColor = item.marginPct >= 30 ? 'text-emeraldacc-600 font-bold' : 'text-navy-900 font-semibold';
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2 px-3 font-sans font-medium text-slate-800 whitespace-nowrap">${name}</td>
+            <td class="py-2 px-2.5 text-right text-slate-700">${fmtNum(item.sales)}</td>
+            <td class="py-2 px-2.5 text-right text-slate-600">${fmtNum(item.std)}</td>
+            <td class="py-2 px-2.5 text-right text-slate-800">${fmtNum(item.actual)}</td>
+            <td class="py-2 px-2.5 text-right ${varColor}">${varDollarStr}</td>
+            <td class="py-2 px-2.5 text-right ${varColor}">${item.varPct.toFixed(2)}%</td>
+            <td class="py-2 px-3 text-right ${gmColor}">${item.marginPct.toFixed(2)}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      const sortedForChart = [...filtered].sort((a, b) => b.marginPct - a.marginPct);
+      barsContainer.innerHTML = sortedForChart.map(item => {
+        const name = currentLang === 'es' ? item.nameEs : item.nameEn;
+        const gmWidth = Math.min(100, (item.marginPct / 45) * 100);
+        const shareWidth = Math.min(100, (item.sharePct / 45) * 100);
+        return `
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+            <div class="flex justify-between items-center text-[11px] font-bold text-slate-800 mb-1.5">
+              <span class="truncate pr-2">${name}</span>
+              <span class="font-mono text-[10px] text-slate-500">${item.marginPct.toFixed(1)}% / ${item.sharePct.toFixed(1)}%</span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="bg-emeraldacc-600 h-full rounded-full" style="width: ${gmWidth}%"></div>
+                </div>
+                <span class="font-mono text-[10px] font-bold text-emeraldacc-600 w-11 text-right">${item.marginPct.toFixed(2)}%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="bg-navy-900 h-full rounded-full" style="width: ${shareWidth}%"></div>
+                </div>
+                <span class="font-mono text-[10px] font-semibold text-navy-900 w-11 text-right">${item.sharePct.toFixed(2)}%</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Datos de la práctica Healthy Corner & True Brew
+    const hcCategoriesData = [
+      { nameEs: "CAFÉS CALIENTES", nameEn: "HOT COFFEES", margin: 87.0 },
+      { nameEs: "BEBIDAS REFRESCANTES", nameEn: "REFRESHING BEVERAGES", margin: 83.0 },
+      { nameEs: "PANADERÍA / DULCE DE ZANAHORIA", nameEn: "BAKERY / CARROT CAKE", margin: 83.0 },
+      { nameEs: "PANADERÍA / EMPANADAS", nameEn: "BAKERY / EMPANADAS", margin: 80.0 },
+      { nameEs: "CAFÉS FRÍOS", nameEn: "ICED COFFEES", margin: 79.0 },
+      { nameEs: "DESAYUNOS", nameEn: "BREAKFASTS", margin: 75.0 },
+      { nameEs: "ALMUERZOS", nameEn: "LUNCHES", margin: 74.0 },
+      { nameEs: "ANTOJITOS", nameEn: "SNACKS & BITES", margin: 60.0 }
+    ];
+
+    function renderHCChart() {
+      const container = document.getElementById('hc-bars-container');
+      const filter = document.getElementById('hc-category-filter').value;
+      if (!container) return;
+
+      const filtered = hcCategoriesData.filter(item => {
+        if (filter === 'high') return item.margin >= 80;
+        if (filter === 'mid') return item.margin < 80;
+        return true;
+      });
+
+      container.innerHTML = filtered.map(item => {
+        const label = currentLang === 'es' ? item.nameEs : item.nameEn;
+        const barColor = item.margin >= 80 ? 'bg-emeraldacc-600' : (item.margin >= 70 ? 'bg-slateb-600' : 'bg-amber-500');
+        return `
+          <div class="group">
+            <div class="flex justify-between items-center text-[11px] font-bold text-slate-700 mb-1">
+              <span class="truncate pr-2">${label}</span>
+              <span class="font-mono text-navy-900">${item.margin.toFixed(1)}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all duration-300 group-hover:opacity-90" style="width: ${item.margin}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectBIProject(projectId) {
+      document.querySelectorAll('.bi-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.bi-tab').forEach(t => {
+        t.className = "bi-tab px-4 py-2 rounded-xl text-xs font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer flex items-center gap-2";
+      });
+      const panel = document.getElementById(`bi-project-${projectId}`);
+      const tab = document.getElementById(`bi-tab-${projectId}`);
+      if (panel) panel.classList.remove('hidden');
+      if (tab) tab.className = "bi-tab px-4 py-2 rounded-xl text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer flex items-center gap-2";
+    }
+
+    function toggleEmbedMode(project, mode) {
+      const previewEl = document.getElementById(`${project}-view-preview`);
+      const liveEl = document.getElementById(`${project}-view-live`);
+      const btnPrev = document.getElementById(`btn-${project}-preview`);
+      const btnLive = document.getElementById(`btn-${project}-live`);
+
+      if (mode === 'preview') {
+        previewEl.classList.remove('hidden');
+        liveEl.classList.add('hidden');
+        btnPrev.className = "px-3.5 py-2 rounded-xl bg-emeraldacc-600 text-white text-xs font-bold transition cursor-pointer";
+        btnLive.className = "px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition cursor-pointer";
+      } else {
+        previewEl.classList.add('hidden');
+        liveEl.classList.remove('hidden');
+        btnLive.className = "px-3.5 py-2 rounded-xl bg-amber-500 text-navy-900 text-xs font-bold transition cursor-pointer";
+        btnPrev.className = "px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition cursor-pointer";
+      }
+    }
+
     const translations = {
       es: {
-        nav_sub: "Contabilidad de Costos y SAP FI/CO",
+        nav_sub: "Contabilidad de Costos, SAP FI/CO & Power BI",
         nav_impact: "Métricas Clave",
-        nav_experience: "Trayectoria y Casos",
+        nav_bi: "Portafolio Power BI",
+        nav_experience: "Trayectoria",
         nav_sandbox: "Simulador de Costos",
-        nav_credentials: "Competencias y Formación",
+        nav_credentials: "Competencias",
         btn_pdf: "PDF",
         badge_remote: "Modalidad Remota • Horarios Internacionales",
         badge_cpa: "Ciudadana Mexicana • CPA con Cédula SEP",
-        hero_role: "Contadora de Costos | Especialista en Costos e Inventarios de Manufactura",
+        hero_role: "Contadora de Costos | Especialista en Manufactura, SAP FI/CO & Power BI",
         hero_meta: "Ciudadana mexicana (CPA con Cédula SEP) | Modalidad Remota",
-        hero_summary: "Contadora Pública con más de 15 años de experiencia conectando datos operativos y de producción con reportes financieros para proteger márgenes, controlar valuación de inventarios (BOM/WIP/COGS) y analizar variaciones. Trayectoria comprobada liderando la puesta en marcha (Go-Live) de SAP S/4HANA en 90 días, reduciendo anticipos a proveedores de USD 40M a USD 5M y optimizando la rentabilidad y rotación de inventarios en plantas de manufactura y emprendimientos ágiles.",
+        hero_summary: "Contadora Pública con más de 15 años de experiencia conectando datos operativos y de producción con reportes financieros y tableros ejecutivos en Power BI para proteger márgenes, controlar valuación de inventarios (BOM/WIP/COGS) y analizar variaciones. Trayectoria comprobada liderando la puesta en marcha (Go-Live) de SAP S/4HANA en 90 días, reduciendo anticipos a proveedores de USD 40M a USD 5M y optimizando la rentabilidad y rotación de inventarios en plantas de manufactura y negocios comerciales.",
+        cta_bi: "Ver Dashboards Power BI",
         cta_copy_email: "Copiar Correo",
         cta_whatsapp: "Contactar por WhatsApp",
-        cta_print: "Imprimir / Guardar PDF",
         card_contact_title: "Ficha Ejecutiva",
         label_email: "Correo Electrónico",
         label_phone: "Teléfono / WhatsApp",
@@ -752,25 +1159,78 @@
         kpi3_desc: "Reducción en anticipos a proveedores",
         kpi4_tag: "Rentabilidad e Inventario",
         kpi4_desc: "Mejora en rentabilidad y rotación de inventarios",
+        bi_kicker: "Business Intelligence & Data Analytics",
+        bi_title: "Portafolio de Proyectos en Power BI",
+        bi_sub: "Modelos de datos en esquema estrella, limpieza ETL en Power Query y tableros ejecutivos diseñados para visualizar rentabilidad real, variaciones de costos y desempeño por producto.",
+        bi_tab_ind: "1. Control de Costos Industriales",
+        bi_tab_hc: "2. Healthy Corner & True Brew",
+        bi_ind_badge: "Caso Manufactura • Costeo Estándar vs. Real",
+        bi_ind_title: "Control de Costos Industriales, Variaciones y Rentabilidad por Producto",
+        bi_btn_preview: "Vista Ejecutiva",
+        bi_btn_live: "Power BI Web (Embed)",
+        ind_kpi1: "Ventas Totales",
+        ind_kpi2: "Costo Real Total",
+        ind_kpi3: "Costo Estándar Total",
+        ind_kpi4: "Variación (%)",
+        ind_kpi5: "Margen Real (%)",
+        ind_kpi5_sub: "10 SKUs analizados",
+        ind_tbl_title: "Matriz de Costos, Variaciones y Margen por SKU",
+        ind_f_all: "Todos los productos (10)",
+        ind_f_over: "Sobrecosto > 10% (Alerta)",
+        ind_f_hm: "Margen Real ≥ 28%",
+        ind_f_fav: "Variación Favorable (< 0%)",
+        th_prod: "Producto",
+        th_sales: "Ventas",
+        th_std: "Estándar",
+        th_act: "Real",
+        th_var_d: "Var. $",
+        th_var_p: "Var. %",
+        th_gm: "Margen",
+        th_total: "Total Portafolio",
+        ind_chart_title: "Margen Real (%) vs. Participación en Ventas (%)",
+        ind_leg_gm: "Margen Real (%)",
+        ind_leg_share: "Participación Ventas (%)",
+        ind_ins_1: "Foco de Sobrecosto: Módulo Bomba Dosificadora concentra el 30.07% de las ventas y presenta una desviación desfavorable de +$10,621.55 (+11.54%).",
+        ind_ins_2: "Producto Estrella: Kit Filtración Compacto lidera la rentabilidad con 36.94% de margen real y es el único SKU con ahorro vs. estándar (-1.73% / -$754.80).",
+        ind_ins_3: "Arquitectura BI: Esquema estrella con medidas DAX de variación absoluta/relativa, costo unitario ponderado y participación por línea.",
+        bi_hc_badge: "Caso Retail & Alimentos • Análisis de Portafolio",
+        bi_hc_title: "Análisis de Márgenes y Rentabilidad por Categoría — Healthy Corner & True Brew",
+        bi_lbl_problem: "Objetivo del Tablero",
+        bi_hc_problem: "Evaluar el margen unitario porcentual por categoría y producto en las líneas de negocio Healthy Corner y True Brew, identificando qué familias aportan mayor rentabilidad para priorizar promociones, combos y ajustes de precios.",
+        bi_lbl_arch: "Arquitectura y Modelado en Power BI",
+        bi_hc_arch1: "Modelo de Datos: Tabla maestra de Catálogo (Categoría, Producto, Marca, Tamaño oz, Precio lista, Costo unitario y Margen unitario %).",
+        bi_hc_arch2: "Transformación y DAX: Limpieza de tipos de datos en Power Query, formato porcentual estandarizado y ranking dinámico por categoría.",
+        bi_hc_arch3: "Hallazgo Clave: Margen promedio global de 76.0%, liderado por Cafés Calientes (87.0%), Bebidas Refrescantes (83.0%) y Panadería / Dulce de Zanahoria (83.0%).",
+        bi_hc_kpi1_lbl: "Margen Prom.",
+        bi_hc_kpi2_lbl: "Top Categoría",
+        bi_hc_kpi3_lbl: "Categorías",
+        bi_chart_title: "Promedio de Margen Unitario (%) por Categoría",
+        bi_chart_sub: "Datos extraídos del modelo Power BI: Healthy Corner & True Brew",
+        bi_filter_all: "Todas las categorías (8)",
+        bi_filter_high: "Margen Alto (≥ 80%)",
+        bi_filter_mid: "Oportunidad de Optimización (< 80%)",
+        bi_table_total: "Total Promedio General (Catálogo)",
+        bi_embed_ready_title: "Espacio listo para tu enlace interactivo de Power BI Service",
+        bi_embed_ready_desc: "En Power BI Service ve a Archivo → Insertar informe → Publicar en la web, copia la URL y pégala en el atributo src del <iframe> de esta sección para que los reclutadores interactúen en vivo.",
         sec_exp_kicker: "Experiencia y Resultados",
         sec_exp_title: "Trayectoria y Casos de Éxito",
-        sec_exp_sub: "Filtra entre liderazgo corporativo en SAP y manufactura o proyectos actuales de emprendimiento y operación digital.",
+        sec_exp_sub: "Filtra entre liderazgo corporativo en SAP y manufactura o proyectos actuales de consultoría BI y operación digital.",
         tab_all: "Todos (5)",
         tab_sap: "SAP y Manufactura (3)",
-        tab_venture: "Emprendimiento y Operación Digital (2)",
-        tag_venture: "Emprendimiento y Operación Digital",
-        tag_venture2: "Emprendimiento y Operación Digital",
+        tab_venture: "BI, Consultoría y Operación (2)",
+        tag_venture: "BI, Consultoría y Operación",
+        tag_venture2: "BI, Consultoría y Operación",
         tag_sap1: "SAP y Manufactura",
         tag_sap2: "SAP y Manufactura",
         tag_sap3: "SAP y Manufactura",
-        role_hackflix: "Fundadora y CEO",
+        role_hackflix: "Fundadora y Consultora de Inteligencia de Negocios y Finanzas",
         date_hackflix: "Jun. 2024 – Actualidad | Remoto / Panamá",
         hackflix_b1: "Práctica de inteligencia de negocios y análisis financiero detectando costos ocultos y oportunidades de mejora de márgenes para clientes operativos y comerciales.",
-        hackflix_b2: "Diseño de flujos estructurados de seguimiento de costos, precios y rentabilidad para respaldar decisiones basadas en datos reales.",
-        role_hc: "Cofundadora / Operaciones y Pedidos Digitales",
+        hackflix_b2: "Diseño de modelos en esquema estrella, limpieza ETL en Power Query y tableros ejecutivos en Power BI y Excel avanzado para seguimiento de costos, precios y rentabilidad.",
+        role_hc: "Cofundadora / Operaciones, Costos y Pedidos Digitales",
         date_hc: "Actual | David, Chiriquí, Panamá",
-        hc_b1: "Diseño y lanzamiento de flujo digital de pedidos \"Para llevar\" (pickup) con menú web y cierre automatizado por WhatsApp.",
-        hc_b2: "Definición de límites operativos priorizando retiro en local según capacidad vehicular y de recursos, además de analítica web y señalética QR para captar y medir tráfico local.",
+        hc_b1: "Diseño y lanzamiento de flujo digital de pedidos \"Para llevar\" (pickup) con menú web, cierre automatizado por WhatsApp y control de márgenes por producto en Power BI.",
+        hc_b2: "Definición de límites operativos priorizando retiro en local según capacidad de recursos, además de analítica web y señalética QR para captar y medir tráfico local.",
         role_asw: "Contadora de Costos / Líder Funcional SAP S/4HANA",
         date_asw: "Mar. 2022 – Jun. 2024 | Panamá",
         asw_b1: "Salida en vivo (Go-Live) de SAP S/4HANA en 90 días, optimización del catálogo de cuentas y visibilidad detallada de rentabilidad por centro de costos.",
@@ -812,31 +1272,31 @@
         skill_4: "COGS",
         skill_5: "Cierre Mensual",
         skill_6: "NIIF / IFRS",
-        cred_col2_title: "Sistemas ERP y Analítica Digital",
+        cred_col2_title: "Sistemas ERP y Business Intelligence",
         skill_excel: "Excel Avanzado",
-        skill_analytics: "Analítica Web",
         cred_col3_title: "Formación Académica e Idiomas",
         edu_degree: "Licenciatura en Contaduría Pública",
         edu_license: "Cédula Profesional SEP",
         edu_lang: "Idiomas: Español Nativo • Inglés Intermedio / Operativo (B1–B2)",
-        footer_sub: "Contadora de Costos | Especialista en Costos e Inventarios de Manufactura",
+        footer_sub: "Contadora de Costos | Especialista en Manufactura, SAP FI/CO & Power BI",
         toast_email: "Correo copiado: jennifer.gomez2016@hotmail.com"
       },
       en: {
-        nav_sub: "Cost Accounting & SAP FI/CO",
+        nav_sub: "Cost Accounting, SAP FI/CO & Power BI",
         nav_impact: "Key Metrics",
-        nav_experience: "Experience & Cases",
+        nav_bi: "Power BI Portfolio",
+        nav_experience: "Experience",
         nav_sandbox: "Cost Simulator",
-        nav_credentials: "Skills & Education",
+        nav_credentials: "Skills",
         btn_pdf: "PDF",
         badge_remote: "Remote • International Time Zones",
         badge_cpa: "Mexican Citizen • SEP Licensed CPA",
-        hero_role: "Cost Accountant | Manufacturing Cost & Inventory Specialist",
+        hero_role: "Cost Accountant | Manufacturing, SAP FI/CO & Power BI Specialist",
         hero_meta: "Mexican Citizen (SEP Licensed CPA) | Remote",
-        hero_summary: "Public Accountant with 15+ years of experience connecting operational and production data with financial reporting to protect margins, manage inventory valuation (BOM/WIP/COGS), and execute variance analysis. Proven track record leading a 90-day SAP S/4HANA go-live, reducing supplier advances from USD 40M to USD 5M, and improving profitability and inventory turnover across manufacturing plants and agile ventures.",
+        hero_summary: "Public Accountant with 15+ years of experience connecting operational and production data with financial reporting and executive Power BI dashboards to protect margins, manage inventory valuation (BOM/WIP/COGS), and execute variance analysis. Proven track record leading a 90-day SAP S/4HANA go-live, reducing supplier advances from USD 40M to USD 5M, and improving profitability and inventory turnover across manufacturing plants and commercial ventures.",
+        cta_bi: "View Power BI Dashboards",
         cta_copy_email: "Copy Email",
         cta_whatsapp: "Contact via WhatsApp",
-        cta_print: "Print / Save PDF",
         card_contact_title: "Executive Dossier",
         label_email: "Email",
         label_phone: "Phone / WhatsApp",
@@ -852,31 +1312,84 @@
         kpi3_desc: "Reduction in supplier advances",
         kpi4_tag: "Profitability & Inventory",
         kpi4_desc: "Improvement in gross profitability & inventory turnover",
+        bi_kicker: "Business Intelligence & Data Analytics",
+        bi_title: "Power BI Project Portfolio",
+        bi_sub: "Star-schema data models, Power Query ETL pipelines, and executive dashboards engineered to visualize real profitability, cost variances, and product performance.",
+        bi_tab_ind: "1. Industrial Cost Control",
+        bi_tab_hc: "2. Healthy Corner & True Brew",
+        bi_ind_badge: "Manufacturing Case • Standard vs. Actual Costing",
+        bi_ind_title: "Industrial Cost Control, Variance Analysis & Product Profitability",
+        bi_btn_preview: "Executive Preview",
+        bi_btn_live: "Power BI Web (Embed)",
+        ind_kpi1: "Total Sales",
+        ind_kpi2: "Total Actual Cost",
+        ind_kpi3: "Total Standard Cost",
+        ind_kpi4: "Variance (%)",
+        ind_kpi5: "Actual Margin (%)",
+        ind_kpi5_sub: "10 SKUs analyzed",
+        ind_tbl_title: "SKU Cost, Variance & Margin Matrix",
+        ind_f_all: "All products (10)",
+        ind_f_over: "Cost Overrun > 10% (Alert)",
+        ind_f_hm: "Actual Margin ≥ 28%",
+        ind_f_fav: "Favorable Variance (< 0%)",
+        th_prod: "Product",
+        th_sales: "Sales",
+        th_std: "Standard",
+        th_act: "Actual",
+        th_var_d: "Var. $",
+        th_var_p: "Var. %",
+        th_gm: "Margin",
+        th_total: "Total Portfolio",
+        ind_chart_title: "Actual Margin (%) vs. Sales Share (%)",
+        ind_leg_gm: "Actual Margin (%)",
+        ind_leg_share: "Sales Share (%)",
+        ind_ins_1: "Overrun Focus: Dosing Pump Module drives 30.07% of total revenue and shows an unfavorable variance of +$10,621.55 (+11.54%).",
+        ind_ins_2: "Top Margin SKU: Compact Filtration Kit leads profitability with a 36.94% actual margin and is the only SKU beating standard cost (-1.73% / -$754.80).",
+        ind_ins_3: "BI Architecture: Star-schema model with DAX measures for dollar/percentage variances, weighted unit cost, and SKU revenue share.",
+        bi_hc_badge: "Retail & Food Case • Portfolio Margin Analysis",
+        bi_hc_title: "Category Margin & Profitability Analysis — Healthy Corner & True Brew",
+        bi_lbl_problem: "Dashboard Objective",
+        bi_hc_problem: "Evaluate percentage unit margins across categories and SKUs for Healthy Corner and True Brew, identifying top-contributing product families to prioritize bundles, promotions, and pricing adjustments.",
+        bi_lbl_arch: "Power BI Architecture & Data Modeling",
+        bi_hc_arch1: "Data Model: Master Catalog table (Category, Product, Brand, Size oz, List Price, Unit Cost, and Unit Margin %).",
+        bi_hc_arch2: "ETL & DAX: Power Query data cleansing, standardized percentage formatting, and dynamic category ranking.",
+        bi_hc_arch3: "Key Insight: Overall average margin of 76.0%, led by Hot Coffees (87.0%), Refreshing Beverages (83.0%), and Bakery / Carrot Cake (83.0%).",
+        bi_hc_kpi1_lbl: "Avg. Margin",
+        bi_hc_kpi2_lbl: "Top Category",
+        bi_hc_kpi3_lbl: "Categories",
+        bi_chart_title: "Average Unit Margin (%) by Category",
+        bi_chart_sub: "Data extracted from Power BI model: Healthy Corner & True Brew",
+        bi_filter_all: "All categories (8)",
+        bi_filter_high: "High Margin (≥ 80%)",
+        bi_filter_mid: "Optimization Opportunity (< 80%)",
+        bi_table_total: "Overall Catalog Average Margin",
+        bi_embed_ready_title: "Ready for your interactive Power BI Service embed link",
+        bi_embed_ready_desc: "In Power BI Service go to File → Embed report → Publish to web, copy the URL, and paste it into the <iframe> src attribute here so recruiters can filter and explore live.",
         sec_exp_kicker: "Experience & Results",
         sec_exp_title: "Career Track Record & Case Studies",
-        sec_exp_sub: "Filter between corporate SAP & manufacturing leadership and current entrepreneurial & digital operations.",
+        sec_exp_sub: "Filter between corporate SAP & manufacturing leadership and current BI consulting & digital operations.",
         tab_all: "All (5)",
         tab_sap: "SAP & Manufacturing (3)",
-        tab_venture: "Entrepreneurship & Digital Ops (2)",
-        tag_venture: "Entrepreneurship & Digital Ops",
-        tag_venture2: "Entrepreneurship & Digital Ops",
+        tab_venture: "BI, Consulting & Ops (2)",
+        tag_venture: "BI, Consulting & Ops",
+        tag_venture2: "BI, Consulting & Ops",
         tag_sap1: "SAP & Manufacturing",
         tag_sap2: "SAP & Manufacturing",
         tag_sap3: "SAP & Manufacturing",
-        role_hackflix: "Founder & CEO",
+        role_hackflix: "Founder & Business Intelligence / Finance Consultant",
         date_hackflix: "Jun. 2024 – Present | Remote / Panama",
         hackflix_b1: "Built a business intelligence and financial analysis practice uncovering hidden costs and margin improvement opportunities for operating businesses.",
-        hackflix_b2: "Designed structured cost, pricing, and profitability tracking workflows to support data-driven resource allocation.",
-        role_hc: "Co-Founder / Operations & Digital Ordering Lead",
+        hackflix_b2: "Designed star-schema data models, Power Query ETL flows, and executive Power BI / Advanced Excel dashboards for cost, pricing, and profitability tracking.",
+        role_hc: "Co-Founder / Operations, Costing & Digital Ordering Lead",
         date_hc: "Current | David, Chiriquí, Panama",
-        hc_b1: "Designed and launched a digital \"Para Llevar\" (pickup) ordering workflow with a web menu and automated WhatsApp checkout.",
-        hc_b2: "Established operational guardrails prioritizing pickup over delivery based on fleet/resource capacity, plus Web Analytics and QR signage to capture and measure local traffic.",
+        hc_b1: "Designed and launched a digital \"Para Llevar\" (pickup) ordering workflow with a web menu, automated WhatsApp checkout, and product margin tracking in Power BI.",
+        hc_b2: "Established operational guardrails prioritizing pickup based on resource capacity, plus Web Analytics and QR signage to capture and measure local traffic.",
         role_asw: "Cost Accountant / SAP S/4HANA Functional Lead",
         date_asw: "Mar. 2022 – Jun. 2024 | Panama",
         asw_b1: "Executed SAP S/4HANA go-live in 90 days, refined the chart of accounts, and delivered granular cost-center profitability visibility.",
         asw_b2: "Reduced supplier advances from USD 40M to USD 5M and standardized financial and operational workflows through internal SOP manuals.",
         role_muva: "Cost Analyst",
-        date_muva: "May 2021 – Oct. 2021 | Monterrey, Mexico",
+        date_muva: "May. 2021 – Oct. 2021 | Monterrey, Mexico",
         muva_b1: "Drove inventory valuation and stock-rotation initiatives that raised profitability by 10% and improved inventory turnover by 25%.",
         role_regal: "Cost & Budget Accounting Manager / Cost Analyst",
         date_regal: "2010 – 2020 | Chiapas, Mexico",
@@ -912,14 +1425,13 @@
         skill_4: "COGS",
         skill_5: "Month-End Close",
         skill_6: "IFRS / NIIF",
-        cred_col2_title: "ERP Systems & Digital Analytics",
+        cred_col2_title: "ERP Systems & Business Intelligence",
         skill_excel: "Advanced Excel",
-        skill_analytics: "Web Analytics",
         cred_col3_title: "Education & Languages",
         edu_degree: "Bachelor’s Degree in Public Accounting",
         edu_license: "SEP Mexican CPA License",
         edu_lang: "Languages: Spanish (Native) • English (Working / B1–B2)",
-        footer_sub: "Cost Accountant | Manufacturing Cost & Inventory Specialist",
+        footer_sub: "Cost Accountant | Manufacturing, SAP FI/CO & Power BI Specialist",
         toast_email: "Email copied: jennifer.gomez2016@hotmail.com"
       }
     };
@@ -928,7 +1440,6 @@
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
-
       const btnEs = document.getElementById('btn-es');
       const btnEn = document.getElementById('btn-en');
       if (lang === 'es') {
@@ -938,14 +1449,14 @@
         btnEn.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer";
         btnEs.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-navy-900 cursor-pointer";
       }
-
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[lang][key]) {
           el.textContent = translations[lang][key];
         }
       });
-
+      renderIndustrialVisuals();
+      renderHCChart();
       updateSimulator();
     }
 
@@ -953,16 +1464,13 @@
     function filterProjects(category) {
       const cards = document.querySelectorAll('.project-card');
       const tabs = document.querySelectorAll('.filter-tab');
-
       tabs.forEach(tab => {
         tab.className = "filter-tab px-4 py-2 rounded-xl text-xs font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer";
       });
-
       const activeTab = document.getElementById(`tab-${category}`);
       if (activeTab) {
         activeTab.className = "filter-tab px-4 py-2 rounded-xl text-xs font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer";
       }
-
       cards.forEach(card => {
         if (category === 'all' || card.getAttribute('data-category') === category) {
           card.style.display = 'block';
@@ -1018,7 +1526,6 @@
         maximumFractionDigits: 0
       }).format(num);
     }
-
     function formatCurrencyDecimals(num) {
       return new Intl.NumberFormat('en-US', {
         style: 'currency',
@@ -1034,16 +1541,13 @@
       const stdCost = parseFloat(document.getElementById('input-std').value);
       const varPct = parseFloat(document.getElementById('input-var').value);
       const volume = parseInt(document.getElementById('input-vol').value, 10);
-
       document.getElementById('val-price').textContent = formatCurrencyDecimals(price);
       document.getElementById('val-std').textContent = formatCurrencyDecimals(stdCost);
-
       const varEl = document.getElementById('val-var');
       const badgeEl = document.getElementById('variance-badge');
       const varDollarEl = document.getElementById('out-var-dollar');
       const insightBox = document.getElementById('exec-insight-box');
       const insightText = document.getElementById('sim-insight-text');
-
       if (varPct > 0) {
         varEl.textContent = `+${varPct.toFixed(1)}% (${currentLang === 'es' ? 'Desfavorable' : 'Unfavorable'})`;
         varEl.className = "font-mono text-sm text-amber-600";
@@ -1060,24 +1564,19 @@
         badgeEl.textContent = currentLang === 'es' ? "Sin Variación" : "Zero Variance";
         badgeEl.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700";
       }
-
       document.getElementById('val-vol').textContent = `${volume.toLocaleString('en-US')} ${currentLang === 'es' ? 'unidades' : 'units'}`;
-
-      // Cálculos financieros
       const actualUnitCost = stdCost * (1 + varPct / 100);
       const totalRevenue = price * volume;
       const totalStdCogs = stdCost * volume;
       const totalActualCogs = actualUnitCost * volume;
-      const varianceImpactDollar = totalStdCogs - totalActualCogs; // Negativo = sobrecosto, Positivo = ahorro
+      const varianceImpactDollar = totalStdCogs - totalActualCogs;
       const grossProfit = totalRevenue - totalActualCogs;
       const grossMarginPct = totalRevenue > 0 ? (grossProfit / totalRevenue) * 100 : 0;
       const cogsPct = Math.min(100, Math.max(0, 100 - grossMarginPct));
       const clampedGmPct = Math.min(100, Math.max(0, grossMarginPct));
-
       document.getElementById('out-revenue').textContent = formatCurrency(totalRevenue);
       document.getElementById('out-actual-unit').textContent = formatCurrencyDecimals(actualUnitCost);
       document.getElementById('out-cogs').textContent = formatCurrency(totalActualCogs);
-
       if (varianceImpactDollar < 0) {
         varDollarEl.textContent = `-${formatCurrency(Math.abs(varianceImpactDollar))}`;
         varDollarEl.className = "font-display text-lg font-bold text-rose-600";
@@ -1088,18 +1587,14 @@
         varDollarEl.textContent = "$0";
         varDollarEl.className = "font-display text-lg font-bold text-slate-700";
       }
-
       document.getElementById('out-gm-dollar').textContent = formatCurrency(grossProfit);
       const gmPctEl = document.getElementById('out-gm-pct');
       gmPctEl.textContent = `${grossMarginPct.toFixed(1)}%`;
       gmPctEl.className = grossMarginPct >= 25
         ? "font-display text-2xl font-extrabold text-emeraldacc-500"
         : (grossMarginPct >= 0 ? "font-display text-2xl font-extrabold text-amber-400" : "font-display text-2xl font-extrabold text-rose-400");
-
       document.getElementById('bar-cogs').style.width = `${cogsPct}%`;
       document.getElementById('bar-gm').style.width = `${clampedGmPct}%`;
-
-      // Interpretación ejecutiva automática
       const absVarStr = formatCurrency(Math.abs(varianceImpactDollar));
       if (grossMarginPct < 0) {
         insightBox.className = "bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5";
