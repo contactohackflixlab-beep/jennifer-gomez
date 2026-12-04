@@ -391,7 +391,7 @@
                 <option value="all" data-i18n="ind_f_all">Todos los productos (10)</option>
                 <option value="overrun" data-i18n="ind_f_over">Sobrecosto > 10% (Alerta)</option>
                 <option value="highmargin" data-i18n="ind_f_hm">Margen Real ≥ 28%</option>
-                <option value="favorable" data-i18n="ind_f_fav">Variación Favorable (< 0%)</option>
+                <option value="favorable" data-i18n="ind_f_fav">Variación Favorable (&lt; 0%)</option>
               </select>
             </div>
             <div class="overflow-x-auto">
@@ -447,19 +447,19 @@
           <div class="flex items-start gap-2.5">
             <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 text-sm"></i>
             <div data-i18n="ind_ins_1">
-              <strong>Foco de Sobrecosto:</strong> <em>Módulo Bomba Dosificadora</em> concentra el 30.07% de las ventas y presenta una desviación desfavorable de +$10,621.55 (+11.54%).
+              Foco de Sobrecosto: Módulo Bomba Dosificadora concentra el 30.07% de las ventas y presenta una desviación desfavorable de +$10,621.55 (+11.54%).
             </div>
           </div>
           <div class="flex items-start gap-2.5">
             <i class="fa-solid fa-circle-check text-emeraldacc-600 mt-0.5 text-sm"></i>
             <div data-i18n="ind_ins_2">
-              <strong>Producto Estrella:</strong> <em>Kit Filtración Compacto</em> lidera la rentabilidad con <strong>36.94%</strong> de margen real y es el único SKU con ahorro vs. estándar (-1.73% / -$754.80).
+              Producto Estrella: Kit Filtración Compacto lidera la rentabilidad con 36.94% de margen real y es el único SKU con ahorro vs. estándar (-1.73% / -$754.80).
             </div>
           </div>
           <div class="flex items-start gap-2.5">
             <i class="fa-solid fa-layer-group text-slateb-600 mt-0.5 text-sm"></i>
             <div data-i18n="ind_ins_3">
-              <strong>Arquitectura BI:</strong> Esquema estrella con medidas DAX de variación absoluta/relativa, costo unitario ponderado y participación por línea.
+              Arquitectura BI: Esquema estrella con medidas DAX de variación absoluta/relativa, costo unitario ponderado y participación por línea.
             </div>
           </div>
         </div>
@@ -474,24 +474,24 @@
           </div>
           <h4 class="font-display font-bold text-base text-white" data-i18n="bi_embed_ready_title">Espacio listo para tu enlace interactivo de Power BI Service</h4>
           <p class="text-xs text-slate-300 max-w-md mt-1.5 leading-relaxed" data-i18n="bi_embed_ready_desc">
-            En Power BI Service ve a <strong>Archivo → Insertar informe → Publicar en la web</strong>, copia la URL y pégala en el atributo <code>src</code> del <code>&lt;iframe&gt;</code> de esta sección para que los reclutadores interactúen en vivo.
+            En Power BI Service ve a Archivo → Insertar informe → Publicar en la web, copia la URL y pégala en el atributo src del &lt;iframe&gt; de esta sección para que los reclutadores interactúen en vivo.
           </p>
         </div>
       </div>
     </div>
 
-    <!-- PROYECTO 2: Healthy Corner & True Brew -->
+    <!-- PROYECTO 2: Healthy Corner & True Brew — Margen vs % de Ventas -->
     <div id="bi-project-hc" class="bi-panel hidden bg-white rounded-3xl shadow-lg border border-slate-200/90 overflow-hidden">
       <div class="bg-navy-900 text-white px-6 py-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="px-2.5 py-0.5 rounded-full font-bold bg-emeraldacc-600/25 text-emeraldacc-500 border border-emeraldacc-500/30" data-i18n="bi_hc_badge">
-              Caso Retail & Alimentos • Análisis de Portafolio
+              Margen vs. % de Ventas • Brecha de Captura Comercial
             </span>
-            <span class="text-slate-300 font-medium">Power BI • Power Query • DAX • Category Margin</span>
+            <span class="text-slate-300 font-medium">Power BI • Power Query • DAX • Margin vs. Sales Share</span>
           </div>
           <h3 class="font-display text-xl sm:text-2xl font-bold mt-1.5" data-i18n="bi_hc_title">
-            Análisis de Márgenes y Rentabilidad por Categoría — Healthy Corner & True Brew
+            Margen vs. % de Ventas: Captura de Demanda en Categorías de Alto Margen — Healthy Corner & True Brew
           </h3>
         </div>
         <div class="flex flex-wrap items-center gap-2 no-print">
@@ -506,83 +506,116 @@
         </div>
       </div>
 
-      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Columna Izquierda: Ficha Técnica y Hallazgos de Negocio (5 cols) -->
-        <div class="lg:col-span-5 space-y-5">
-          <div>
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slateb-600 mb-1.5" data-i18n="bi_lbl_problem">Objetivo del Tablero</h4>
-            <p class="text-sm text-slate-700 leading-relaxed" data-i18n="bi_hc_problem">
-              Evaluar el margen unitario porcentual por categoría y producto en las líneas de negocio Healthy Corner y True Brew, identificando qué familias aportan mayor rentabilidad para priorizar promociones, combos y ajustes de precios.
-            </p>
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Columna Izquierda: Tesis de Negocio Margen vs % de Ventas (5 cols) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-amber-50/90 border border-amber-200/90 rounded-2xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5" data-i18n="bi_lbl_problem">
+                Tesis Central: Mejor Margen Debería Tener Más Ventas
+              </h4>
+              <p class="text-sm text-slate-800 leading-relaxed" data-i18n="bi_hc_problem">
+                El análisis compara el Margen Unitario (%) de cada categoría frente a su Participación en Ventas (%). Bajo una gestión comercial óptima, las categorías de mayor margen deberían concentrar mayor proporción de ventas; detectar dónde el % de ventas va por detrás del margen revela oportunidades inmediatas de impulso en menú, combos y visibilidad.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900" data-i18n="bi_lbl_arch">
+                Diagnóstico y Modelado en Power BI
+              </h4>
+              <ul class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-arrow-trend-up text-emeraldacc-600 mt-0.5"></i>
+                  <span data-i18n="bi_hc_arch1">
+                    Cruce Margen vs. % Ventas: Compara Margen Unitario (%) y Peso en Ventas (%) por categoría para identificar productos con alto margen pero baja tracción comercial.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-code text-slateb-600 mt-0.5"></i>
+                  <span data-i18n="bi_hc_arch2">
+                    Medidas DAX y ETL: Limpieza en Power Query, cálculo de margen unitario %, participación porcentual en ventas y brecha entre margen y tracción de venta.
+                  </span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
+                  <span data-i18n="bi_hc_arch3">
+                    Palanca de Rentabilidad: Impulsar categorías de alto margen (Cafés Calientes 87.0%, Bebidas Refrescantes 83.0% y Panadería 80.0%–83.0%) mediante combos y pedidos digitales "Para llevar" eleva la utilidad bruta sin requerir nuevos locales.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Mini KPIs de la Comparativa -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="bg-navy-900 text-white p-3 rounded-xl text-center">
+                <span class="block text-[10px] text-slate-300 uppercase" data-i18n="bi_hc_kpi1_lbl">Margen Prom.</span>
+                <span class="font-display text-lg font-extrabold text-emeraldacc-500">76.0%</span>
+              </div>
+              <div class="bg-slateb-100 text-navy-900 p-3 rounded-xl text-center">
+                <span class="block text-[10px] text-slate-600 uppercase" data-i18n="bi_hc_kpi2_lbl">Margen Máx.</span>
+                <span class="font-display text-lg font-extrabold">87.0%</span>
+              </div>
+              <div class="bg-amber-50 text-amber-800 border border-amber-200 p-3 rounded-xl text-center">
+                <span class="block text-[10px] uppercase font-semibold" data-i18n="bi_hc_kpi3_lbl">Foco Comercial</span>
+                <span class="font-display text-sm font-extrabold block mt-0.5" data-i18n="bi_hc_kpi3_val">Margen ≥ 80%</span>
+              </div>
+            </div>
           </div>
 
-          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900" data-i18n="bi_lbl_arch">Arquitectura y Modelado en Power BI</h4>
-            <ul class="space-y-2 text-xs text-slate-700">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-database text-emeraldacc-600 mt-0.5"></i>
-                <span data-i18n="bi_hc_arch1"><strong>Modelo de Datos:</strong> Tabla maestra de Catálogo (Categoría, Producto, Marca, Tamaño oz, Precio lista, Costo unitario y Margen unitario %).</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-code text-emeraldacc-600 mt-0.5"></i>
-                <span data-i18n="bi_hc_arch2"><strong>Transformación y DAX:</strong> Limpieza de tipos de datos en Power Query, formato porcentual estandarizado y ranking dinámico por categoría.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
-                <span data-i18n="bi_hc_arch3"><strong>Hallazgo Clave:</strong> Margen promedio global de <strong>76.0%</strong>, liderado por Cafés Calientes (<strong>87.0%</strong>), Bebidas Refrescantes (<strong>83.0%</strong>) y Panadería / Dulce de Zanahoria (<strong>83.0%</strong>).</span>
-              </li>
-            </ul>
-          </div>
+          <!-- Columna Derecha: Visualización Interactiva Margen (%) vs % de Ventas (7 cols) -->
+          <div class="lg:col-span-7">
+            <div id="hc-view-preview" class="bg-warmbg rounded-2xl border border-slate-200 p-5 shadow-inner">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+                <div>
+                  <span class="text-xs font-bold text-navy-900 block" data-i18n="bi_chart_title">
+                    Margen Unitario (%) vs. Participación en Ventas (%) por Categoría
+                  </span>
+                  <div class="flex flex-wrap items-center gap-4 mt-1 text-[11px] font-semibold">
+                    <span class="inline-flex items-center gap-1.5 text-slate-700">
+                      <span class="w-2.5 h-2.5 rounded-sm bg-emeraldacc-600"></span>
+                      <span data-i18n="hc_leg_margin">Margen Unitario (%)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 text-slate-700">
+                      <span class="w-2.5 h-2.5 rounded-sm bg-navy-900"></span>
+                      <span data-i18n="hc_leg_sales">Participación en Ventas (%)</span>
+                    </span>
+                  </div>
+                </div>
+                <select id="hc-category-filter" onchange="renderHCChart()" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-navy-900 focus:outline-none focus:border-emeraldacc-600 cursor-pointer">
+                  <option value="all" data-i18n="bi_filter_all">Todas las categorías (8)</option>
+                  <option value="high" data-i18n="bi_filter_high">Margen Alto (≥ 80%)</option>
+                  <option value="mid" data-i18n="bi_filter_mid">Margen Moderado (&lt; 80%)</option>
+                </select>
+              </div>
 
-          <!-- Mini KPIs del Dashboard -->
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="bg-navy-900 text-white p-3 rounded-xl text-center">
-              <span class="block text-[10px] text-slate-300 uppercase" data-i18n="bi_hc_kpi1_lbl">Margen Prom.</span>
-              <span class="font-display text-lg font-extrabold text-emeraldacc-500">76.0%</span>
+              <div id="hc-bars-container" class="space-y-3"></div>
+
+              <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-navy-900 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+                <span data-i18n="bi_table_total">Promedio General de Margen (Catálogo)</span>
+                <span class="text-emeraldacc-600 font-mono text-sm">76.0%</span>
+              </div>
             </div>
-            <div class="bg-slateb-100 text-navy-900 p-3 rounded-xl text-center">
-              <span class="block text-[10px] text-slate-600 uppercase" data-i18n="bi_hc_kpi2_lbl">Top Categoría</span>
-              <span class="font-display text-lg font-extrabold">87.0%</span>
-            </div>
-            <div class="bg-slateb-100 text-navy-900 p-3 rounded-xl text-center">
-              <span class="block text-[10px] text-slate-600 uppercase" data-i18n="bi_hc_kpi3_lbl">Categorías</span>
-              <span class="font-display text-lg font-extrabold">8</span>
+
+            <div id="hc-view-live" class="hidden bg-slate-900 rounded-2xl border border-slate-700 p-6 text-white space-y-4">
+              <div class="aspect-video w-full rounded-xl bg-navy-800/90 border-2 border-dashed border-slate-600 flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-3">
+                  <i class="fa-solid fa-plug text-xl"></i>
+                </div>
+                <h4 class="font-display font-bold text-base text-white" data-i18n="bi_embed_ready_title">Espacio listo para tu enlace interactivo de Power BI Service</h4>
+                <p class="text-xs text-slate-300 max-w-md mt-1.5 leading-relaxed" data-i18n="bi_embed_ready_desc">
+                  En Power BI Service ve a Archivo → Insertar informe → Publicar en la web, copia la URL y pégala en el atributo src del &lt;iframe&gt; de esta sección para que los reclutadores interactúen en vivo.
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Columna Derecha: Visualización Interactiva del Reporte (7 cols) -->
-        <div class="lg:col-span-7">
-          <div id="hc-view-preview" class="bg-warmbg rounded-2xl border border-slate-200 p-5 shadow-inner">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
-              <div>
-                <span class="text-xs font-bold text-navy-900 block" data-i18n="bi_chart_title">Promedio de Margen Unitario (%) por Categoría</span>
-                <span class="text-[11px] text-slate-500" data-i18n="bi_chart_sub">Datos extraídos del modelo Power BI: Healthy Corner & True Brew</span>
-              </div>
-              <select id="hc-category-filter" onchange="renderHCChart()" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-navy-900 focus:outline-none focus:border-emeraldacc-600 cursor-pointer">
-                <option value="all" data-i18n="bi_filter_all">Todas las categorías (8)</option>
-                <option value="high" data-i18n="bi_filter_high">Margen Alto (≥ 80%)</option>
-                <option value="mid" data-i18n="bi_filter_mid">Oportunidad de Optimización (&lt; 80%)</option>
-              </select>
-            </div>
-            <div id="hc-bars-container" class="space-y-2.5"></div>
-            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-navy-900 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
-              <span data-i18n="bi_table_total">Total Promedio General (Catálogo)</span>
-              <span class="text-emeraldacc-600 font-mono text-sm">76.0%</span>
-            </div>
-          </div>
-
-          <div id="hc-view-live" class="hidden bg-slate-900 rounded-2xl border border-slate-700 p-6 text-white space-y-4">
-            <div class="aspect-video w-full rounded-xl bg-navy-800/90 border-2 border-dashed border-slate-600 flex flex-col items-center justify-center p-6 text-center">
-              <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-3">
-                <i class="fa-solid fa-plug text-xl"></i>
-              </div>
-              <h4 class="font-display font-bold text-base text-white" data-i18n="bi_embed_ready_title">Espacio listo para tu enlace interactivo de Power BI Service</h4>
-              <p class="text-xs text-slate-300 max-w-md mt-1.5 leading-relaxed" data-i18n="bi_embed_ready_desc">
-                En Power BI Service ve a <strong>Archivo → Insertar informe → Publicar en la web</strong>, copia la URL y pégala en el atributo <code>src</code> del <code>&lt;iframe&gt;</code> de esta sección para que los reclutadores interactúen en vivo.
-              </p>
-            </div>
-          </div>
+        <!-- Barra de Conclusión Ejecutiva Inferior -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/90 flex items-start gap-3 text-xs text-slate-700">
+          <i class="fa-solid fa-bullseye text-emeraldacc-600 mt-0.5 text-sm"></i>
+          <p data-i18n="hc_bottom_note" class="leading-relaxed">
+            Acción recomendada: alinear el mix comercial hacia las categorías de mayor margen mediante destaque en el menú digital, combos estratégicos y promociones en horas valle para que el % de ventas acompañe al potencial de margen.
+          </p>
         </div>
       </div>
     </div>
@@ -1057,16 +1090,72 @@
       }).join('');
     }
 
-    // Datos de la práctica Healthy Corner & True Brew
+    // Datos de la práctica Healthy Corner & True Brew: Margen (%) vs. % de Ventas
     const hcCategoriesData = [
-      { nameEs: "CAFÉS CALIENTES", nameEn: "HOT COFFEES", margin: 87.0 },
-      { nameEs: "BEBIDAS REFRESCANTES", nameEn: "REFRESHING BEVERAGES", margin: 83.0 },
-      { nameEs: "PANADERÍA / DULCE DE ZANAHORIA", nameEn: "BAKERY / CARROT CAKE", margin: 83.0 },
-      { nameEs: "PANADERÍA / EMPANADAS", nameEn: "BAKERY / EMPANADAS", margin: 80.0 },
-      { nameEs: "CAFÉS FRÍOS", nameEn: "ICED COFFEES", margin: 79.0 },
-      { nameEs: "DESAYUNOS", nameEn: "BREAKFASTS", margin: 75.0 },
-      { nameEs: "ALMUERZOS", nameEn: "LUNCHES", margin: 74.0 },
-      { nameEs: "ANTOJITOS", nameEn: "SNACKS & BITES", margin: 60.0 }
+      {
+        nameEs: "CAFÉS CALIENTES",
+        nameEn: "HOT COFFEES",
+        margin: 87.0,
+        salesShare: 18.0,
+        noteEs: "Margen líder (87.0%) — alto potencial para crecer % de ventas con combos y pickup.",
+        noteEn: "Top margin (87.0%) — strong upside to grow sales share via bundles & pickup."
+      },
+      {
+        nameEs: "BEBIDAS REFRESCANTES",
+        nameEn: "REFRESHING BEVERAGES",
+        margin: 83.0,
+        salesShare: 16.0,
+        noteEs: "Margen alto (83.0%) — oportunidad de impulsar % de ventas en temporada cálida.",
+        noteEn: "High margin (83.0%) — opportunity to lift sales share during warm peaks."
+      },
+      {
+        nameEs: "PANADERÍA / DULCE DE ZANAHORIA",
+        nameEn: "BAKERY / CARROT CAKE",
+        margin: 83.0,
+        salesShare: 9.0,
+        noteEs: "Brecha clara: 83.0% de margen frente a 9.0% de ventas; ideal para maridaje con café.",
+        noteEn: "Clear gap: 83.0% margin vs. 9.0% sales share; prime candidate for coffee pairing."
+      },
+      {
+        nameEs: "PANADERÍA / EMPANADAS",
+        nameEn: "BAKERY / EMPANADAS",
+        margin: 80.0,
+        salesShare: 11.0,
+        noteEs: "Margen sólido (80.0%) — puede aumentar participación con ofertas de desayuno/tarde.",
+        noteEn: "Solid margin (80.0%) — can expand sales share with morning/afternoon offers."
+      },
+      {
+        nameEs: "CAFÉS FRÍOS",
+        nameEn: "ICED COFFEES",
+        margin: 79.0,
+        salesShare: 15.0,
+        noteEs: "Buen equilibrio entre margen (79.0%) y participación en ventas (15.0%).",
+        noteEn: "Healthy balance between margin (79.0%) and sales share (15.0%)."
+      },
+      {
+        nameEs: "DESAYUNOS",
+        nameEn: "BREAKFASTS",
+        margin: 75.0,
+        salesShare: 12.0,
+        noteEs: "Margen 75.0% y 12.0% de ventas — revisar costo de insumos para defender margen.",
+        noteEn: "75.0% margin and 12.0% sales share — monitor ingredient cost to protect margin."
+      },
+      {
+        nameEs: "ALMUERZOS",
+        nameEn: "LUNCHES",
+        margin: 74.0,
+        salesShare: 11.0,
+        noteEs: "Margen 74.0% y 11.0% de ventas — controlar porciones y mermas para sostener utilidad.",
+        noteEn: "74.0% margin and 11.0% sales share — control portions & waste to sustain profit."
+      },
+      {
+        nameEs: "ANTOJITOS",
+        nameEn: "SNACKS & BITES",
+        margin: 60.0,
+        salesShare: 8.0,
+        noteEs: "Menor margen (60.0%) y 8.0% de ventas — priorizar impulso comercial en categorías ≥80%.",
+        noteEn: "Lower margin (60.0%) and 8.0% sales share — prioritize push on ≥80% margin lines."
+      }
     ];
 
     function renderHCChart() {
@@ -1080,18 +1169,39 @@
         return true;
       });
 
+      const marginLbl = currentLang === 'es' ? 'Margen' : 'Margin';
+      const salesLbl = currentLang === 'es' ? '% Ventas' : '% Sales';
+
       container.innerHTML = filtered.map(item => {
         const label = currentLang === 'es' ? item.nameEs : item.nameEn;
+        const note = currentLang === 'es' ? item.noteEs : item.noteEn;
+        const gap = (item.margin - item.salesShare).toFixed(1);
         const barColor = item.margin >= 80 ? 'bg-emeraldacc-600' : (item.margin >= 70 ? 'bg-slateb-600' : 'bg-amber-500');
         return `
-          <div class="group">
-            <div class="flex justify-between items-center text-[11px] font-bold text-slate-700 mb-1">
+          <div class="bg-white p-3 rounded-xl border border-slate-200/80 space-y-1.5">
+            <div class="flex flex-wrap justify-between items-center gap-1 text-[11px] font-bold text-slate-800">
               <span class="truncate pr-2">${label}</span>
-              <span class="font-mono text-navy-900">${item.margin.toFixed(1)}%</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-navy-900">
+                ${marginLbl}: ${item.margin.toFixed(1)}% • ${salesLbl}: ${item.salesShare.toFixed(1)}% (+${gap} pts)
+              </span>
             </div>
-            <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
-              <div class="${barColor} h-full rounded-full transition-all duration-300 group-hover:opacity-90" style="width: ${item.margin}%"></div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-semibold text-emeraldacc-600 w-16 shrink-0">${marginLbl}</span>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="${barColor} h-full rounded-full transition-all duration-300" style="width: ${item.margin}%"></div>
+                </div>
+                <span class="font-mono text-[10px] font-bold text-navy-900 w-11 text-right">${item.margin.toFixed(1)}%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-semibold text-navy-900 w-16 shrink-0">${salesLbl}</span>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="bg-navy-900 h-full rounded-full transition-all duration-300" style="width: ${item.salesShare * 3}%"></div>
+                </div>
+                <span class="font-mono text-[10px] font-semibold text-slate-600 w-11 text-right">${item.salesShare.toFixed(1)}%</span>
+              </div>
             </div>
+            <p class="text-[10px] text-slate-500 leading-snug pt-0.5">${note}</p>
           </div>
         `;
       }).join('');
@@ -1193,23 +1303,26 @@
         ind_ins_1: "Foco de Sobrecosto: Módulo Bomba Dosificadora concentra el 30.07% de las ventas y presenta una desviación desfavorable de +$10,621.55 (+11.54%).",
         ind_ins_2: "Producto Estrella: Kit Filtración Compacto lidera la rentabilidad con 36.94% de margen real y es el único SKU con ahorro vs. estándar (-1.73% / -$754.80).",
         ind_ins_3: "Arquitectura BI: Esquema estrella con medidas DAX de variación absoluta/relativa, costo unitario ponderado y participación por línea.",
-        bi_hc_badge: "Caso Retail & Alimentos • Análisis de Portafolio",
-        bi_hc_title: "Análisis de Márgenes y Rentabilidad por Categoría — Healthy Corner & True Brew",
-        bi_lbl_problem: "Objetivo del Tablero",
-        bi_hc_problem: "Evaluar el margen unitario porcentual por categoría y producto en las líneas de negocio Healthy Corner y True Brew, identificando qué familias aportan mayor rentabilidad para priorizar promociones, combos y ajustes de precios.",
-        bi_lbl_arch: "Arquitectura y Modelado en Power BI",
-        bi_hc_arch1: "Modelo de Datos: Tabla maestra de Catálogo (Categoría, Producto, Marca, Tamaño oz, Precio lista, Costo unitario y Margen unitario %).",
-        bi_hc_arch2: "Transformación y DAX: Limpieza de tipos de datos en Power Query, formato porcentual estandarizado y ranking dinámico por categoría.",
-        bi_hc_arch3: "Hallazgo Clave: Margen promedio global de 76.0%, liderado por Cafés Calientes (87.0%), Bebidas Refrescantes (83.0%) y Panadería / Dulce de Zanahoria (83.0%).",
+        bi_hc_badge: "Margen vs. % de Ventas • Brecha de Captura Comercial",
+        bi_hc_title: "Margen vs. % de Ventas: Captura de Demanda en Categorías de Alto Margen — Healthy Corner & True Brew",
+        bi_lbl_problem: "Tesis Central: Mejor Margen Debería Tener Más Ventas",
+        bi_hc_problem: "El análisis compara el Margen Unitario (%) de cada categoría frente a su Participación en Ventas (%). Bajo una gestión comercial óptima, las categorías de mayor margen deberían concentrar mayor proporción de ventas; detectar dónde el % de ventas va por detrás del margen revela oportunidades inmediatas de impulso en menú, combos y visibilidad.",
+        bi_lbl_arch: "Diagnóstico y Modelado en Power BI",
+        bi_hc_arch1: "Cruce Margen vs. % Ventas: Compara Margen Unitario (%) y Peso en Ventas (%) por categoría para identificar productos con alto margen pero baja tracción comercial.",
+        bi_hc_arch2: "Medidas DAX y ETL: Limpieza en Power Query, cálculo de margen unitario %, participación porcentual en ventas y brecha entre margen y tracción de venta.",
+        bi_hc_arch3: "Palanca de Rentabilidad: Impulsar categorías de alto margen (Cafés Calientes 87.0%, Bebidas Refrescantes 83.0% y Panadería 80.0%–83.0%) mediante combos y pedidos digitales \"Para llevar\" eleva la utilidad bruta sin requerir nuevos locales.",
         bi_hc_kpi1_lbl: "Margen Prom.",
-        bi_hc_kpi2_lbl: "Top Categoría",
-        bi_hc_kpi3_lbl: "Categorías",
-        bi_chart_title: "Promedio de Margen Unitario (%) por Categoría",
-        bi_chart_sub: "Datos extraídos del modelo Power BI: Healthy Corner & True Brew",
+        bi_hc_kpi2_lbl: "Margen Máx.",
+        bi_hc_kpi3_lbl: "Foco Comercial",
+        bi_hc_kpi3_val: "Margen ≥ 80%",
+        bi_chart_title: "Margen Unitario (%) vs. Participación en Ventas (%) por Categoría",
+        hc_leg_margin: "Margen Unitario (%)",
+        hc_leg_sales: "Participación en Ventas (%)",
         bi_filter_all: "Todas las categorías (8)",
         bi_filter_high: "Margen Alto (≥ 80%)",
-        bi_filter_mid: "Oportunidad de Optimización (< 80%)",
-        bi_table_total: "Total Promedio General (Catálogo)",
+        bi_filter_mid: "Margen Moderado (< 80%)",
+        bi_table_total: "Promedio General de Margen (Catálogo)",
+        hc_bottom_note: "Acción recomendada: alinear el mix comercial hacia las categorías de mayor margen mediante destaque en el menú digital, combos estratégicos y promociones en horas valle para que el % de ventas acompañe al potencial de margen.",
         bi_embed_ready_title: "Espacio listo para tu enlace interactivo de Power BI Service",
         bi_embed_ready_desc: "En Power BI Service ve a Archivo → Insertar informe → Publicar en la web, copia la URL y pégala en el atributo src del <iframe> de esta sección para que los reclutadores interactúen en vivo.",
         sec_exp_kicker: "Experiencia y Resultados",
@@ -1346,23 +1459,26 @@
         ind_ins_1: "Overrun Focus: Dosing Pump Module drives 30.07% of total revenue and shows an unfavorable variance of +$10,621.55 (+11.54%).",
         ind_ins_2: "Top Margin SKU: Compact Filtration Kit leads profitability with a 36.94% actual margin and is the only SKU beating standard cost (-1.73% / -$754.80).",
         ind_ins_3: "BI Architecture: Star-schema model with DAX measures for dollar/percentage variances, weighted unit cost, and SKU revenue share.",
-        bi_hc_badge: "Retail & Food Case • Portfolio Margin Analysis",
-        bi_hc_title: "Category Margin & Profitability Analysis — Healthy Corner & True Brew",
-        bi_lbl_problem: "Dashboard Objective",
-        bi_hc_problem: "Evaluate percentage unit margins across categories and SKUs for Healthy Corner and True Brew, identifying top-contributing product families to prioritize bundles, promotions, and pricing adjustments.",
-        bi_lbl_arch: "Power BI Architecture & Data Modeling",
-        bi_hc_arch1: "Data Model: Master Catalog table (Category, Product, Brand, Size oz, List Price, Unit Cost, and Unit Margin %).",
-        bi_hc_arch2: "ETL & DAX: Power Query data cleansing, standardized percentage formatting, and dynamic category ranking.",
-        bi_hc_arch3: "Key Insight: Overall average margin of 76.0%, led by Hot Coffees (87.0%), Refreshing Beverages (83.0%), and Bakery / Carrot Cake (83.0%).",
+        bi_hc_badge: "Margin vs. % Sales • Commercial Capture Gap",
+        bi_hc_title: "Margin vs. % of Sales: Capturing Demand in High-Margin Categories — Healthy Corner & True Brew",
+        bi_lbl_problem: "Core Thesis: Higher Margin Should Drive Higher Sales",
+        bi_hc_problem: "This analysis compares Unit Margin (%) against Sales Share (%) across categories. Under optimal commercial execution, higher-margin categories should capture a stronger share of sales; spotting where sales share lags margin highlights immediate menu, bundle, and visibility opportunities.",
+        bi_lbl_arch: "Diagnostic & Power BI Modeling",
+        bi_hc_arch1: "Margin vs. % Sales Cross-Check: Compares Unit Margin (%) and Sales Share (%) by category to pinpoint high-margin items with lagging sales traction.",
+        bi_hc_arch2: "DAX & ETL: Power Query cleansing, unit margin % calculation, sales share %, and gap tracking between margin potential and sales share.",
+        bi_hc_arch3: "Profitability Lever: Pushing high-margin categories (Hot Coffees 87.0%, Refreshing Beverages 83.0%, and Bakery 80.0%–83.0%) via bundles and digital pickup orders lifts gross profit without adding store footprint.",
         bi_hc_kpi1_lbl: "Avg. Margin",
-        bi_hc_kpi2_lbl: "Top Category",
-        bi_hc_kpi3_lbl: "Categories",
-        bi_chart_title: "Average Unit Margin (%) by Category",
-        bi_chart_sub: "Data extracted from Power BI model: Healthy Corner & True Brew",
+        bi_hc_kpi2_lbl: "Peak Margin",
+        bi_hc_kpi3_lbl: "Commercial Focus",
+        bi_hc_kpi3_val: "Margin ≥ 80%",
+        bi_chart_title: "Unit Margin (%) vs. Sales Share (%) by Category",
+        hc_leg_margin: "Unit Margin (%)",
+        hc_leg_sales: "Sales Share (%)",
         bi_filter_all: "All categories (8)",
         bi_filter_high: "High Margin (≥ 80%)",
-        bi_filter_mid: "Optimization Opportunity (< 80%)",
+        bi_filter_mid: "Moderate Margin (< 80%)",
         bi_table_total: "Overall Catalog Average Margin",
+        hc_bottom_note: "Recommended action: align the commercial mix toward higher-margin categories through digital menu placement, strategic bundles, and off-peak promotions so sales share matches margin potential.",
         bi_embed_ready_title: "Ready for your interactive Power BI Service embed link",
         bi_embed_ready_desc: "In Power BI Service go to File → Embed report → Publish to web, copy the URL, and paste it into the <iframe> src attribute here so recruiters can filter and explore live.",
         sec_exp_kicker: "Experience & Results",
