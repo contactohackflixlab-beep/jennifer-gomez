@@ -322,6 +322,10 @@
           <i class="fa-solid fa-mug-hot text-amber-600"></i>
           <span data-i18n="bi_tab_hc">2. Healthy Corner & True Brew</span>
         </button>
+        <button onclick="selectBIProject('istmo')" id="bi-tab-istmo" class="bi-tab px-4 py-2 rounded-xl text-xs font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer flex items-center gap-2">
+          <i class="fa-solid fa-ship text-emeraldacc-600"></i>
+          <span data-i18n="bi_tab_istmo">3. Auditoría Logística (SQL + BI)</span>
+        </button>
       </div>
     </div>
 
@@ -615,6 +619,161 @@
           <i class="fa-solid fa-bullseye text-emeraldacc-600 mt-0.5 text-sm"></i>
           <p data-i18n="hc_bottom_note" class="leading-relaxed">
             Acción recomendada: alinear el mix comercial hacia las categorías de mayor margen mediante destaque en el menú digital, combos estratégicos y promociones en horas valle para que el % de ventas acompañe al potencial de margen.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROYECTO 3: Auditoría de Margen Bruto — Istmo Cargo & Logistics (SQL + Power BI) -->
+    <div id="bi-project-istmo" class="bi-panel hidden bg-white rounded-3xl shadow-lg border border-slate-200/90 overflow-hidden">
+      <div class="bg-navy-900 text-white px-6 py-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-emeraldacc-600/25 text-emeraldacc-500 border border-emeraldacc-500/30" data-i18n="bi_istmo_badge">
+              Hackflix Lab • Auditoría Logística Multimodal (Panamá)
+            </span>
+            <span class="text-slate-300 font-medium">SQL (SQLite) • Power BI • Margin Leakage Audit • Finance-as-a-Service</span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold mt-1.5" data-i18n="bi_istmo_title">
+            Auditoría de Margen Bruto y Detección de Fugas por Corredor — Istmo Cargo & Logistics
+          </h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="toggleEmbedMode('istmo', 'preview')" id="btn-istmo-preview" class="px-3.5 py-2 rounded-xl bg-emeraldacc-600 text-white text-xs font-bold transition cursor-pointer">
+            <i class="fa-solid fa-table-columns mr-1.5"></i>
+            <span data-i18n="bi_btn_preview">Vista Ejecutiva</span>
+          </button>
+          <button onclick="toggleEmbedMode('istmo', 'live')" id="btn-istmo-live" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold transition cursor-pointer">
+            <i class="fa-solid fa-up-right-from-square mr-1.5"></i>
+            <span data-i18n="bi_btn_live">Power BI Web (Embed)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="istmo-view-preview" class="p-6 sm:p-8 space-y-6">
+        <!-- Fila de 5 KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="bg-warmbg p-4 rounded-2xl border border-slate-200/90">
+            <span class="block text-[11px] font-semibold text-slate-500" data-i18n="istmo_kpi1">Unidades Auditadas</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">183</span>
+            <span class="block text-[10px] text-slate-400 font-mono mt-0.5" data-i18n="istmo_kpi1_sub">6 corredores multimodales</span>
+          </div>
+          <div class="bg-warmbg p-4 rounded-2xl border border-slate-200/90">
+            <span class="block text-[11px] font-semibold text-slate-500" data-i18n="istmo_kpi2">Ingreso Estimado</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">$66.86 mil</span>
+            <span class="block text-[10px] text-slate-400 font-mono mt-0.5">$66,862.50</span>
+          </div>
+          <div class="bg-warmbg p-4 rounded-2xl border border-slate-200/90">
+            <span class="block text-[11px] font-semibold text-slate-500" data-i18n="istmo_kpi3">Costo Real Total</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-slateb-600">$68.66 mil</span>
+            <span class="block text-[10px] text-slate-400 font-mono mt-0.5">$68,660.00</span>
+          </div>
+          <div class="bg-rose-50/90 p-4 rounded-2xl border border-rose-200/90">
+            <span class="block text-[11px] font-semibold text-rose-800" data-i18n="istmo_kpi4">Utilidad Bruta Neta</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-rose-600">-$1.80 mil</span>
+            <span class="block text-[10px] text-rose-700/80 font-mono mt-0.5">-$1,797.50 (-2.69%)</span>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-navy-900 text-white p-4 rounded-2xl">
+            <span class="block text-[11px] font-semibold text-slate-300" data-i18n="istmo_kpi5">Fuga Detectada</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-amber-400">-$8,175.00</span>
+            <span class="block text-[10px] text-slate-300 mt-0.5" data-i18n="istmo_kpi5_sub">4 rutas en pérdida</span>
+          </div>
+        </div>
+
+        <!-- Grid principal: Gráfico de Barras Divergente (Utilidad Bruta por Corredor) + Tabla de Auditoría -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Gráfico Divergente (5 cols) -->
+          <div class="lg:col-span-5 bg-warmbg rounded-2xl border border-slate-200 p-4 space-y-3">
+            <div class="border-b border-slate-200 pb-2.5 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-navy-900 block" data-i18n="istmo_chart_title">Utilidad Bruta por Corredor de Ruta (USD)</span>
+                <div class="flex items-center gap-3 mt-1 text-[11px] font-semibold">
+                  <span class="inline-flex items-center gap-1.5 text-slate-700">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-blue-600"></span>
+                    <span data-i18n="istmo_leg_pos">Rentable (≥ $0)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-slate-700">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-rose-600"></span>
+                    <span data-i18n="istmo_leg_neg">Fuga de Margen (&lt; $0)</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div id="istmo-bars-container" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Tabla Detallada de Auditoría por Corredor (7 cols) -->
+          <div class="lg:col-span-7 bg-warmbg rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="px-4 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-navy-900" data-i18n="istmo_tbl_title">Matriz de Auditoría SQL → Power BI por Modo y Ruta</span>
+              <select id="istmo-route-filter" onchange="renderIstmoVisuals()" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-navy-900 focus:outline-none focus:border-emeraldacc-600 cursor-pointer">
+                <option value="all" data-i18n="istmo_f_all">Todos los corredores (6)</option>
+                <option value="loss" data-i18n="istmo_f_loss">Rutas con fuga de margen (4)</option>
+                <option value="profit" data-i18n="istmo_f_profit">Rutas rentables (2)</option>
+              </select>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-navy-900 text-white text-[11px]">
+                    <th class="py-2.5 px-3 font-semibold" data-i18n="th_mode">Modo</th>
+                    <th class="py-2.5 px-2.5 font-semibold" data-i18n="th_corridor">Corredor Ruta</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_c_est">Costo Est.</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_c_real">Real Prom.</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_inc">Ingreso Est.</th>
+                    <th class="py-2.5 px-2.5 text-right font-semibold" data-i18n="th_tot_cost">Costo Total</th>
+                    <th class="py-2.5 px-3 text-right font-semibold" data-i18n="th_gp">Utilidad Bruta</th>
+                  </tr>
+                </thead>
+                <tbody id="istmo-table-body" class="divide-y divide-slate-200/80 bg-white font-mono text-[11px]"></tbody>
+                <tfoot>
+                  <tr class="bg-slate-100 font-bold text-navy-900 border-t-2 border-slate-300 font-mono text-[11px]">
+                    <td class="py-2.5 px-3 font-sans" data-i18n="th_total_istmo">Total Auditado</td>
+                    <td class="py-2.5 px-2.5 font-sans text-slate-500">183 unid.</td>
+                    <td class="py-2.5 px-2.5 text-right text-slate-500">—</td>
+                    <td class="py-2.5 px-2.5 text-right text-slate-500">—</td>
+                    <td class="py-2.5 px-2.5 text-right">$66,862.50</td>
+                    <td class="py-2.5 px-2.5 text-right">$68,660.00</td>
+                    <td class="py-2.5 px-3 text-right text-rose-600">-$1,797.50</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ficha Ejecutiva de las 3 Causas Raíz Detectadas -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/90 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-file-circle-xmark text-rose-600 mt-0.5 text-sm"></i>
+            <div data-i18n="istmo_ins_1">
+              1. Despachos sin Tarifa: AEREO TOCUMEN-BOG generó -$5,130.00 de pérdida pura al ejecutarse embarques sin tarifa cargada en el maestro comercial ($0 ingreso vs. $5,130.00 costo real).
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-truck-fast text-amber-600 mt-0.5 text-sm"></i>
+            <div data-i18n="istmo_ins_2">
+              2. Sobrecostos Operativos Spot: AEREO TOCUMEN-MIA ($490 vs. $320 estándar) y TERRESTRE REGIONAL-CA ($510 vs. $450) erosionaron -$2,170.00 por fletes de urgencia no trasladados.
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i class="fa-solid fa-scale-unbalanced text-slateb-600 mt-0.5 text-sm"></i>
+            <div data-i18n="istmo_ins_3">
+              3. Tarifa Bajo Costo Real & Pipeline SQL→BI: MARITIMO COLON-CARTAGENA (-$875.00) cotizó bajo costo real ($615). Validado al 100% con consultas SQLite cruzadas contra Power BI.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modo Embed Power BI Service para Istmo Cargo -->
+      <div id="istmo-view-live" class="hidden p-6 sm:p-8 bg-slate-900 text-white">
+        <div class="aspect-video w-full max-h-[420px] rounded-2xl bg-navy-800/90 border-2 border-dashed border-slate-600 flex flex-col items-center justify-center p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-plug text-xl"></i>
+          </div>
+          <h4 class="font-display font-bold text-base text-white" data-i18n="bi_embed_ready_title">Espacio listo para tu enlace interactivo de Power BI Service</h4>
+          <p class="text-xs text-slate-300 max-w-md mt-1.5 leading-relaxed" data-i18n="bi_embed_ready_desc">
+            En Power BI Service ve a Archivo → Insertar informe → Publicar en la web, copia la URL y pégala en el atributo src del &lt;iframe&gt; de esta sección para que los reclutadores interactúen en vivo.
           </p>
         </div>
       </div>
@@ -954,6 +1113,7 @@
         <div class="flex flex-wrap gap-2">
           <span class="px-3 py-1.5 rounded-xl bg-navy-900 text-white text-xs font-semibold">SAP S/4HANA FI/CO</span>
           <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-800 border border-amber-500/30 text-xs font-bold">Power BI & DAX</span>
+          <span class="px-3 py-1.5 rounded-xl bg-emeraldacc-50 text-emeraldacc-600 border border-emeraldacc-600/25 text-xs font-bold">SQL (SQLite / Queries)</span>
           <span class="px-3 py-1.5 rounded-xl bg-slateb-100 text-navy-900 text-xs font-semibold">Power Query (ETL)</span>
           <span class="px-3 py-1.5 rounded-xl bg-slateb-100 text-navy-900 text-xs font-semibold">SAP Business One</span>
           <span class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slateb-100 text-slate-800 text-xs font-semibold transition" data-i18n="skill_excel">Excel Avanzado</span>
@@ -1085,6 +1245,77 @@
                 <span class="font-mono text-[10px] font-semibold text-navy-900 w-11 text-right">${item.sharePct.toFixed(2)}%</span>
               </div>
             </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Datos de la práctica Istmo Cargo & Logistics (SQL + Power BI Audit)
+    const istmoRoutesData = [
+      { modeEs: "AEREO", modeEn: "AIR", corridor: "TOCUMEN-BOG", estAvg: 280.00, realAvg: 285.00, income: 0.00, totalCost: 5130.00, profit: -5130.00, causeEs: "Sin tarifa en maestro", causeEn: "Un-tariffed route" },
+      { modeEs: "AEREO", modeEn: "AIR", corridor: "TOCUMEN-MIA", estAvg: 320.00, realAvg: 490.00, income: 13530.00, totalCost: 14700.00, profit: -1170.00, causeEs: "Sobrecosto spot (+53%)", causeEn: "Spot overrun (+53%)" },
+      { modeEs: "TERRESTRE", modeEn: "GROUND", corridor: "REGIONAL-CA", estAvg: 450.00, realAvg: 510.00, income: 9200.00, totalCost: 10200.00, profit: -1000.00, causeEs: "Sobrecosto operativo", causeEn: "Operational overrun" },
+      { modeEs: "MARITIMO", modeEn: "OCEAN", corridor: "COLON-CARTAGENA", estAvg: 600.00, realAvg: 615.00, income: 14500.00, totalCost: 15375.00, profit: -875.00, causeEs: "Tarifa bajo costo real", causeEn: "Underpriced base rate" },
+      { modeEs: "TERRESTRE", modeEn: "GROUND", corridor: "COLON-PTY", estAvg: 120.00, realAvg: 143.50, income: 11812.50, totalCost: 10655.00, profit: 1157.50, causeEs: "Corredor rentable", causeEn: "Profitable corridor" },
+      { modeEs: "MARITIMO", modeEn: "OCEAN", corridor: "BALBOA-MIA", estAvg: 850.00, realAvg: 840.00, income: 17820.00, totalCost: 12600.00, profit: 5220.00, causeEs: "Ruta estrella (+29.3%)", causeEn: "Flagship route (+29.3%)" }
+    ];
+
+    function renderIstmoVisuals() {
+      const tbody = document.getElementById('istmo-table-body');
+      const barsContainer = document.getElementById('istmo-bars-container');
+      const filterEl = document.getElementById('istmo-route-filter');
+      if (!tbody || !barsContainer || !filterEl) return;
+
+      const filter = filterEl.value;
+      const filtered = istmoRoutesData.filter(item => {
+        if (filter === 'loss') return item.profit < 0;
+        if (filter === 'profit') return item.profit >= 0;
+        return true;
+      });
+
+      const fmtNum = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      tbody.innerHTML = filtered.map(item => {
+        const mode = currentLang === 'es' ? item.modeEs : item.modeEn;
+        const isLoss = item.profit < 0;
+        const profitStr = isLoss ? `-$${fmtNum(Math.abs(item.profit))}` : `+$${fmtNum(item.profit)}`;
+        const profitColor = isLoss ? 'text-rose-600 font-bold' : 'text-blue-600 font-bold';
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2 px-3 font-sans font-semibold text-slate-700 whitespace-nowrap">${mode}</td>
+            <td class="py-2 px-2.5 font-sans font-bold text-navy-900 whitespace-nowrap">${item.corridor}</td>
+            <td class="py-2 px-2.5 text-right text-slate-600">${fmtNum(item.estAvg)}</td>
+            <td class="py-2 px-2.5 text-right ${item.realAvg > item.estAvg ? 'text-amber-700 font-semibold' : 'text-slate-700'}">${fmtNum(item.realAvg)}</td>
+            <td class="py-2 px-2.5 text-right text-slate-700">${fmtNum(item.income)}</td>
+            <td class="py-2 px-2.5 text-right text-slate-800">${fmtNum(item.totalCost)}</td>
+            <td class="py-2 px-3 text-right ${profitColor}">${profitStr}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Diverging bar chart sorted descending by profit (matching Power BI visual)
+      const sortedChart = [...filtered].sort((a, b) => b.profit - a.profit);
+      const maxAbs = 5500;
+      barsContainer.innerHTML = sortedChart.map(item => {
+        const isPos = item.profit >= 0;
+        const pct = Math.min(100, (Math.abs(item.profit) / maxAbs) * 100);
+        const valLabel = isPos ? `+$${fmtNum(item.profit)}` : `-$${fmtNum(Math.abs(item.profit))}`;
+        const cause = currentLang === 'es' ? item.causeEs : item.causeEn;
+        return `
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+            <div class="flex justify-between items-center text-[11px] font-bold mb-1">
+              <span class="text-navy-900">${item.corridor}</span>
+              <span class="font-mono ${isPos ? 'text-blue-600' : 'text-rose-600'}">${valLabel}</span>
+            </div>
+            <div class="grid grid-cols-2 items-center h-3 bg-slate-100 rounded-full overflow-hidden relative">
+              <div class="flex justify-end h-full border-r border-slate-300">
+                ${!isPos ? `<div class="bg-rose-600 h-full rounded-l-full transition-all duration-300" style="width: ${pct}%"></div>` : ''}
+              </div>
+              <div class="flex justify-start h-full">
+                ${isPos ? `<div class="bg-blue-600 h-full rounded-r-full transition-all duration-300" style="width: ${pct}%"></div>` : ''}
+              </div>
+            </div>
+            <span class="block text-[10px] text-slate-500 mt-1">${cause}</span>
           </div>
         `;
       }).join('');
@@ -1323,6 +1554,34 @@
         bi_filter_mid: "Margen Moderado (< 80%)",
         bi_table_total: "Promedio General de Margen (Catálogo)",
         hc_bottom_note: "Acción recomendada: alinear el mix comercial hacia las categorías de mayor margen mediante destaque en el menú digital, combos estratégicos y promociones en horas valle para que el % de ventas acompañe al potencial de margen.",
+        bi_tab_istmo: "3. Auditoría Logística (SQL + BI)",
+        bi_istmo_badge: "Hackflix Lab • Auditoría Logística Multimodal (Panamá)",
+        bi_istmo_title: "Auditoría de Margen Bruto y Detección de Fugas por Corredor — Istmo Cargo & Logistics",
+        istmo_kpi1: "Unidades Auditadas",
+        istmo_kpi1_sub: "6 corredores multimodales",
+        istmo_kpi2: "Ingreso Estimado",
+        istmo_kpi3: "Costo Real Total",
+        istmo_kpi4: "Utilidad Bruta Neta",
+        istmo_kpi5: "Fuga Detectada",
+        istmo_kpi5_sub: "4 rutas en pérdida",
+        istmo_chart_title: "Utilidad Bruta por Corredor de Ruta (USD)",
+        istmo_leg_pos: "Rentable (≥ $0)",
+        istmo_leg_neg: "Fuga de Margen (< $0)",
+        istmo_tbl_title: "Matriz de Auditoría SQL → Power BI por Modo y Ruta",
+        istmo_f_all: "Todos los corredores (6)",
+        istmo_f_loss: "Rutas con fuga de margen (4)",
+        istmo_f_profit: "Rutas rentables (2)",
+        th_mode: "Modo",
+        th_corridor: "Corredor Ruta",
+        th_c_est: "Costo Est.",
+        th_c_real: "Real Prom.",
+        th_inc: "Ingreso Est.",
+        th_tot_cost: "Costo Total",
+        th_gp: "Utilidad Bruta",
+        th_total_istmo: "Total Auditado",
+        istmo_ins_1: "1. Despachos sin Tarifa: AEREO TOCUMEN-BOG generó -$5,130.00 de pérdida pura al ejecutarse embarques sin tarifa cargada en el maestro comercial ($0 ingreso vs. $5,130.00 costo real).",
+        istmo_ins_2: "2. Sobrecostos Operativos Spot: AEREO TOCUMEN-MIA ($490 vs. $320 estándar) y TERRESTRE REGIONAL-CA ($510 vs. $450) erosionaron -$2,170.00 por fletes de urgencia no trasladados.",
+        istmo_ins_3: "3. Tarifa Bajo Costo Real & Pipeline SQL→BI: MARITIMO COLON-CARTAGENA (-$875.00) cotizó bajo costo real ($615). Validado al 100% con consultas SQLite cruzadas contra Power BI.",
         bi_embed_ready_title: "Espacio listo para tu enlace interactivo de Power BI Service",
         bi_embed_ready_desc: "En Power BI Service ve a Archivo → Insertar informe → Publicar en la web, copia la URL y pégala en el atributo src del <iframe> de esta sección para que los reclutadores interactúen en vivo.",
         sec_exp_kicker: "Experiencia y Resultados",
@@ -1479,6 +1738,34 @@
         bi_filter_mid: "Moderate Margin (< 80%)",
         bi_table_total: "Overall Catalog Average Margin",
         hc_bottom_note: "Recommended action: align the commercial mix toward higher-margin categories through digital menu placement, strategic bundles, and off-peak promotions so sales share matches margin potential.",
+        bi_tab_istmo: "3. Logistics Margin Audit (SQL + BI)",
+        bi_istmo_badge: "Hackflix Lab • Multimodal Logistics Margin Audit (Panama)",
+        bi_istmo_title: "Gross Margin Audit & Corridor Leakage Detection — Istmo Cargo & Logistics",
+        istmo_kpi1: "Audited Units",
+        istmo_kpi1_sub: "6 multimodal corridors",
+        istmo_kpi2: "Estimated Revenue",
+        istmo_kpi3: "Total Actual Cost",
+        istmo_kpi4: "Net Gross Profit",
+        istmo_kpi5: "Detected Leakage",
+        istmo_kpi5_sub: "4 loss-making routes",
+        istmo_chart_title: "Gross Profit by Route Corridor (USD)",
+        istmo_leg_pos: "Profitable (≥ $0)",
+        istmo_leg_neg: "Margin Leakage (< $0)",
+        istmo_tbl_title: "SQL → Power BI Audit Matrix by Mode & Route",
+        istmo_f_all: "All corridors (6)",
+        istmo_f_loss: "Margin leakage routes (4)",
+        istmo_f_profit: "Profitable routes (2)",
+        th_mode: "Mode",
+        th_corridor: "Route Corridor",
+        th_c_est: "Std. Cost",
+        th_c_real: "Avg. Actual",
+        th_inc: "Est. Revenue",
+        th_tot_cost: "Total Cost",
+        th_gp: "Gross Profit",
+        th_total_istmo: "Total Audited",
+        istmo_ins_1: "1. Un-tariffed Shipments: AIR TOCUMEN-BOG generated -$5,130.00 in pure loss from dispatches executed without an active rate in the master tariff ($0 revenue vs. $5,130.00 actual cost).",
+        istmo_ins_2: "2. Operational Spot Overruns: AIR TOCUMEN-MIA ($490 vs. $320 standard) and GROUND REGIONAL-CA ($510 vs. $450) eroded -$2,170.00 due to unbilled emergency freight.",
+        istmo_ins_3: "3. Underpriced Base Rate & SQL→BI Pipeline: OCEAN COLON-CARTAGENA (-$875.00) was quoted below actual cost ($615). 100% reconciled between SQLite queries and Power BI.",
         bi_embed_ready_title: "Ready for your interactive Power BI Service embed link",
         bi_embed_ready_desc: "In Power BI Service go to File → Embed report → Publish to web, copy the URL, and paste it into the <iframe> src attribute here so recruiters can filter and explore live.",
         sec_exp_kicker: "Experience & Results",
@@ -1573,6 +1860,7 @@
       });
       renderIndustrialVisuals();
       renderHCChart();
+      renderIstmoVisuals();
       updateSimulator();
     }
 
